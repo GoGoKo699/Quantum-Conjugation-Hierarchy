@@ -69,7 +69,7 @@ There is no assumption of independent trials. For example, a shared success flag
 
 ### Batches much smaller than the dimension
 
-For $`a\ge1`$, define
+Assume $`k=o(D)`$. For $`a\ge1`$, define
 
 ```math
 Q_0=(k^2D^{a-2})^{1/a}\quad(a\ge2),\qquad

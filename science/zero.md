@@ -14,10 +14,10 @@ For all four two-letter words, every $`D\ge2`$ and every $`k\ge1`$, the best zer
 Here $`B`$ is the beta integral. Uniformly in both parameters, with absolute constants,
 
 ```math
-\begin{aligned}
-&F^\star(D,k,0)=(D-1)\sum_{h=0}^k\binom{k}{h}^{\!2} b_h,\\
-&b_h=B(2k-2h+1,2h+D-1)\frac{h!}{(D-1)_h}.
-\end{aligned}\qquad\text{(2)}
+\boxed{
+F^\star(D,k,0)\asymp
+\frac{\min\{1+k/D,\sqrt{D+k}\}}{d_k}.
+}\qquad\text{(2)}
 ```
 
 For fixed $`D`$ and $`k\to\infty`$ this sharpens to
@@ -73,10 +73,11 @@ The equality follows by inserting the Haar-ray density. The beta variables have 
 Let $`d_k=\binom{D+k-1}{k}`$, $`n=2k+D-1`$ and $`X\sim\mathrm{Bin}(n,1/2)`$. For all four two-letter words, $`D\ge2`$ and $`k\ge1`$, the optimum at zero calls satisfies
 
 ```math
-\begin{aligned}
-&d_k F^\star\sim (1+k/D) f(D/\sqrt k),\\
-&f(a)=a\int_0^\infty e^{-x^2-ax}\,dx.
-\end{aligned}\qquad\text{(A)}
+\boxed{
+d_k F^\star(D,k,0)
+=\frac{\Pr(X\le k)}{\Pr(X=k)}
+=\sum_{s=0}^k\prod_{i=0}^{s-1}\frac{k-i}{k+D+i}.
+}\qquad\text{(A)}
 ```
 
 In particular
