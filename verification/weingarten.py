@@ -1,6 +1,6 @@
 """Compare every one-query moment to an independent Weingarten integral.
 
-Run python3 checks/weingarten.py. This standard-library check uses finite.py
+Run python3 verification/weingarten.py. This standard-library check uses finite.py
 only to obtain the matrices to compare against.
 """
 
