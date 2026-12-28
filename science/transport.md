@@ -21,10 +21,10 @@ sum to identity. Set the output to the zero vector on a junk outcome. The sign o
 Start with the zero estimate $`u_0`$ and use successive radii $`\delta_i=2^{-i}`$ through $`\delta_J\le\delta\lt 2\delta_J`$. Given $`u_i`$ in the unit ball, a direct call and a known preparation provide a projected column $`v=(u-u_i)/2`$. Choose the largest odd integer $`l`$ at most $`\max(1,1/(4\delta_i))`$. Then $`l\ge1/(12\delta_i)`$. Oblivious amplification using $`(l-1)/2`$ rounds gives
 
 ```math
-w=\frac{\sin(l\arcsin\|v\|)}{\|v\|}v
+w=\frac{\sin(l\arcsin(\|v\|))}{\|v\|}v
 ```
 
-with the known overall sign chosen positive. Conditional on $`\|u-u_i\|\le\delta_i`$, one has $`\|(2/l)w-(u-u_i)\|\le\delta_i/96`$. This is exact at $`l=1`$. Otherwise $`l\arcsin\|v\|\le1/4`$ and the ratio of the two sinc functions lies in $`[1-1/96,1]`$. Estimate $`w`$ within $`1/100`$ and project $`u_i+(2/l)\widehat w`$ onto the unit ball. Metric projection is nonexpansive, so the new error is at most $`\delta_i/2`$. All operations are defined even on unsuccessful histories.
+with the known overall sign chosen positive and the value at zero defined by continuity. Conditional on $`\|u-u_i\|\le\delta_i`$, one has $`\|(2/l)w-(u-u_i)\|\le\delta_i/96`$. This is exact at $`l=1`$. Otherwise $`l\arcsin(\|v\|)\le1/4`$ and the ratio of the two sinc functions lies in $`[1-1/96,1]`$. Estimate $`w`$ within $`1/100`$ and project $`u_i+(2/l)\widehat w`$ onto the unit ball. Metric projection is nonexpansive, so the new error is at most $`\delta_i/2`$. All operations are defined even on unsuccessful histories.
 
 Take $`M_i=\lceil C D\,2^{(J-i)/2}\rceil`$. By the second moment bound and a union bound over stages, the total probability of any first failure is at most $`O(1/C)`$. The cost $`\sum_{i\lt J} O(2^i M_i)`$ is $`O(D/\delta)`$. This proves the estimation assertion.
 

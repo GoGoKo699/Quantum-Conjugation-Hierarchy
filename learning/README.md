@@ -208,7 +208,7 @@ The **11 background milestones** assemble the detector, the repeated oracle and 
 
 **Prerequisites.** [M05](#m05-symmetric-occupation-states), [M11](#m11-the-full-experiment), [M15](#m15-a-certified-qutrit-gap).
 
-**Conceptual connection.** The target occupation increases the next transfer amplitude. The two normalizing factors for the known isometries keep the physical success probability at most one.
+**Conceptual connection.** The target contributes the enhancement factor $`h+1`$ while the source loses particles. The net probability can fall again. At $`D=t=3`$ the three unamplified probabilities are $`1/5,1/4,1/5`$, including the normalizations of both isometries.
 
 **Canonical sources.** [Transfer circuit](../science/attainment.md#how-to-run-the-transfer) and [two-particle example](bridge.md#an-adjoint-and-a-shared-label).
 
