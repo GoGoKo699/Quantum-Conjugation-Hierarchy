@@ -7,7 +7,7 @@ import sys
 
 def main():
     directory = Path(__file__).resolve().parent
-    for name in ("finite", "weingarten", "gaussian", "transfer", "zero"):
+    for name in ("finite", "weingarten", "batch", "gaussian", "transfer", "zero"):
         print(f"\n--- {name} ---", flush=True)
         subprocess.run(
             [sys.executable, "-B", "-E", "-s", str(directory / f"{name}.py")],

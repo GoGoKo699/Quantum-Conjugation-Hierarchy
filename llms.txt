@@ -1,0 +1,39 @@
+# Quantum Conjugation Hierarchy
+
+> How does the cost of preparing a prescribed quantum state depend on the order of a unitary and its entrywise conjugate? One Haar draw is used in every letter, every query and the joint test.
+
+## Start here
+
+- [Question and main results](README.md): One-query qutrit example, scaling law and constructive method.
+- [Model, theorems and proof guide](science/README.md): Precise quantifiers, uniformity, large batches, interpretation and open questions.
+- [Worked examples](learning/bridge.md): A two-mode phase measurement, joint versus marginal overlap, symmetric powers and one explicit qutrit circuit.
+- [Study sequence](learning/README.md): Eleven background and nineteen narrative milestones with prerequisites.
+
+## Finite instances
+
+- [One query](science/finite.md): Qubit equivalence, qutrit interval certificates, global phase, admissible work and the exact program for finite budgets.
+- [Zero queries](science/zero.md): Optimal fixed output, beta and binomial formulas and the crossover at the square of the dimension.
+
+## Proof dependencies
+
+- [Construction](science/attainment.md): Batch encoding, adjoint label transfer, amplification, exact and flagged schedules, cloning and the direct-word converse.
+- [Independent experiment](science/gaussian-setup.md): Change of basis, Gaussian hard inputs and Hermite estimates.
+- [Repeated derivatives](science/intervals.md): Boundary rules, raw intervals and control of multiplicities.
+- [Joint test](science/gaussian.md): Partial contractions and the terminal symmetric dimension.
+- [One draw](science/reuse.md): Exact interpolation, scalar weights and permutation counting. Needed to pass from independent devices to one unknown matrix.
+- [Exponential bound](science/exponential.md): Real rotations and rank separation near the dimension crossover.
+- [Reference transport](science/transport.md): High-copy construction using coarse estimates, coherent fluctuations and bounded simulation error.
+- [Large batches](science/many.md): Conditional exposure, joint target spectrum and the two-letter return contribution in dimension at least three.
+- [Qubit exception](science/qubit.md): Local estimate near the singularity of the square map and its logarithmic factor.
+
+## Reproduction and attribution
+
+- [Verification](verification/README.md): Run python3 -B verification/run.py from the root. The finite rational witnesses prove strict gaps. Small combinatorial tests support individual proof steps.
+- [Comparisons](references/README.md): Which rates follow from prior ingredients, and why random simulation, channel conversion and independent instances have different objectives.
+- [Bibliography](references/references.bib): Structured source records.
+
+## Interpretation constraints
+
+Read matrices right to left and sign strings in application order. The minus sign denotes entrywise conjugation. The device offers forward and adjoint calls with optional coherent bypass. The target is a prescribed column. No postselection or independence of outputs is assumed.
+
+For a fixed word containing a minus, count its sign runs and add one if the last applied letter is conjugated. Up to dimension D, the comparison is on the kth root of the optimum mean joint squared fidelity. Exponentiating costs constants to the power k. Do not infer the exact critical curve or a uniform constant factor for the raw score at growing k. The all-direct and high-copy regimes have separate statements. No gate-level complexity, memory optimality, unknown-input channel implementation or publication priority follows.
