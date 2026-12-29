@@ -17,6 +17,12 @@
 - [Mass flow](science/threshold/flow.md), [critical profile](science/threshold/profile.md) and [extended converse](science/threshold/window.md) identify the optimal limit at fixed copy count and the growing-copy transition for k=o(D^(2/3)). G(0) has a lower bound of 0.6485748. The ratio Q/sqrt(Dk) approaching 2 alone gives no joint limit.
 - [Word length](science/threshold/words.md) rules out a universal sharp curve indexed only by run count and scaled queries over the entire range k<=D.
 
+## Direct and conjugate copies of the same column
+
+- [Sharing queries](science/threshold/unequal.md) gives the sharp leading budget for m direct and n conjugate copies. Its square is the minimum over b>=n of max(m-b,0)^2+4Db in the stated growing regimes. The crossover ratios Q/D=1 for the best total and 2 for direct copies refer to gains proportional to D. At Q~2D the best equal-value split gives 7D/4 direct and 3D/4 conjugate copies to leading order.
+- [Adaptive converse](science/threshold/potential.md) includes arbitrary discarded registers. [Unequal construction](science/threshold/unbalanced.md) changes charge and harmonic level in the same block. [Fixed conjugate count](science/threshold/fixed.md) treats the exception near m of order sqrt(D), including a counterexample to extrapolation.
+- [Classical record](science/threshold/classical.md) allows full quantum processing through the queries followed by a classical outcome and any conditional state preparation. Here k=m+n. When D,k grow and Q/(D sqrt(k)) tends to a positive finite C, the optimal joint squared fidelity tends to exp(-1/C^2) for any split. This is a separate model from receiving copies of a state.
+
 ## Finite instances
 
 - [One query](science/finite.md): Qubit equivalence, qutrit interval certificates, global phase, admissible work and the exact program for finite budgets.

@@ -28,6 +28,7 @@ The [runner](run.py) starts each check in a separate process, limits BLAS thread
 | [zero.py](zero.py) | 208 spectra, 16,400 binomial cases and 8 crossover enclosures | Do the formulas for the best fixed guess agree? |
 | [threshold.py](threshold.py) | 205 Jacobi distributions, 48 radial spectra, 1,512 reflection transfers and $`G(0)\gt 0.6485748`$ | Does the paired construction have the predicted mass, and what is certified at the center? |
 | [branching.py](branching.py) | 104,328 branching blocks, 33,944 signs tested in spectral coordinates | Are both query directions, missing rows and the critical cancellation consistent? |
+| [sharing.py](sharing.py) | 23,006 append transitions, 5,515 minima, 17 budgets, 60 Jacobi truncations | Do the signed append laws, auxiliary counts, optimal split and moment cutoff hold exactly? |
 
 ### Additional checks in the full run
 
@@ -37,6 +38,8 @@ The [runner](run.py) starts each check in a separate process, limits BLAS thread
 | [harmonics.py](harmonics.py) | 9 paired outputs and 30 sparse circuits | Does the physical encoding, query sequence and decoding work on complex amplitudes? |
 | [derivatives.py](derivatives.py) | 108 shear tests, 68 mixed tensors, 20,432 weighted norms, 223 histories and 170 word tests | Do derivatives obey the degree cutoff, and do merging histories remain orthogonal? |
 | [window.py](window.py) | 176 direct and 168 dual blocks, with 88 tests of the column identity | Do tensor coordinates give the same progress increments and signs as the proof? |
+| [unbalanced.py](unbalanced.py) | 24 gradient tests, 6 traceless-tensor circuits, 2 packet translations and a two-level counterexample | Do the regularized bound and unequal forward and adjoint blocks survive independent coordinate tests? |
+| [records.py](records.py) | 24 cap tests, 45 purity tests and 12 packet moments | Does the posterior bound include entangled decoders and does the measurement retain the last recurrence edge? |
 
 ## Read the one-query certificates
 
@@ -87,10 +90,18 @@ D J_+P_l=(J_+e)b^\dagger+J_+P_l(R+DI)-S J_+P_l.
 
 In dimension 21, the exact test enumerates both one-box rules through signature norm 10, including 64,132 blocks missing the distinguished row. In the numerical test, swaps and contractions on ordinary tensor coordinates reconstruct the two spectral projections independently of the rational residues. The identity must hold on all 88 eligible blocks within $`10^{-8}`$. Reversing both remainder signs must fail in 78 of them. At the [profile center](../science/threshold/profile.md), the separate lower certificate uses $`a=3/5`$, alternating series and Machin's formula for $`\pi`$. This certifies a lower bound, leaving the precise value open.
 
+## Unequal batches and classical records
+
+**Signed coupling.** [The exact test](sharing.py) checks 4,951 branching labels and 7,728 extra centers with no distinguished row. Direct appends preserve each residue in expectation. Conjugate appends shift the residues by a deterministic amount depending on the complement signature. The [one-call estimate](../science/threshold/potential.md) allows a correction at finite regularization. The numerical test includes a canceled pole and a missing-row example with gradient norm above 1.1. Forcing exact contraction there would fail. The finite difference remainder must be below $`0.55/D^2`$ on these specific examples.
+
+**Unequal circuit.** In [six small tests](unbalanced.py), project onto the kernel of tensor contraction and build the generators before taking the tridiagonal compression. Apply actual adjoints to the encoded vector, expand the occupation register, then apply the forward calls. Require agreement with the [two basis changes](../science/threshold/unbalanced.md) to $`10^{-10}`$. For the [one-conjugate exception](../science/threshold/fixed.md), $`D=10^8`$, $`m=10^4`$ and $`Q=22049`$ give a computed joint lower bound above 0.99989. A separate 140-digit calculation compares adjacent packet amplitudes at $`n=4096`$, with $`D/n=1`$ and $`10^{80}`$. The one-step norm error times $`w^2/\varepsilon`$ lies in $`(0.98,0.99)`$ and $`(0.024,0.026)`$ respectively. These intervals are numerical regression checks. The many-block error estimate in Section 4.4 requires the analytic proof.
+
+**Classical record.** The dimension-$`N`$ Jacobi matrix must recover every Haar moment through degree $`2N-1`$ and strictly miss the next one. The [numerical checks](records.py) compare two quadrature orders on a tilted density, form output projectors explicitly for complex rays, and compare the purity with a pairwise distance calculation. They also check the top eigenvector inequality for intersections of caps. The [sine packet](../science/threshold/classical.md) is tested by repeated multiplication, including the edge to the first unoccupied level. At $`D=k=1024`$ and last occupied level $`D\sqrt{k}/2`$ the moment is about 0.377071. This tests the measurement given a prepared packet. It does not identify the exact query budget for preparing it in finite dimension. Finite errors need not be monotone.
+
 ## What still depends on the proofs
 
 For the [many-output bound](../science/many.md), small conditional lengths and the entire Taylor tail must be controlled in the tested norm. The [construction](../science/transport.md) accounts for particles left at the source and for the boundary of the occupation cutoff. The [qubit argument](../science/qubit.md) restricts each local box to its shell before using its density bound. A box crossing the singular point would invalidate that estimate.
 
-The finite witnesses enclose the optima without identifying exact optimizer matrices. The [sharp threshold](../science/threshold/README.md) is an asymptotic theorem for one conjugated column and the paired output. The general word theorem compares $`k`$th roots up to constants. The optimal constant for $`\bar U Ux`$ and the dense-batch critical profile remain open.
+The finite witnesses enclose the optima without identifying exact optimizer matrices. The [sharp threshold](../science/threshold/README.md) and its unequal-batch extension give leading asymptotics. With finitely many conjugates the general interior curve is open. The general word theorem compares $`k`$th roots up to constants. The optimal constant for $`\bar U Ux`$ and the dense-batch critical profile remain open.
 
 [Scientific statements](../science/README.md) · [Learning route](../learning/README.md) · [Literature comparison](../references/README.md) · [Repository](../README.md)

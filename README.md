@@ -24,6 +24,20 @@ The [construction](science/threshold/harmonics.md) moves amplitude between neigh
 
 [Threshold theorems and proof map](science/threshold/README.md) · [Why adaptive strategies cannot beat 2](science/threshold/derivatives.md) · [General word bounds](science/README.md)
 
+## How many of each kind?
+
+At a budget of $`Q\sim2D`$ calls, how many outputs can pass one joint test at fixed fidelity in $`(0,1)`$? If every output counts equally, the [optimal split](science/threshold/unequal.md) gives **25% more outputs** than either of two natural choices. These are leading counts as $`D`$ grows.
+
+| Choice | Direct | Conjugate | Total |
+|---|---:|---:|---:|
+| Direct only | $`2D`$ | 0 | $`2D`$ |
+| Balanced | $`D`$ | $`D`$ | $`2D`$ |
+| Best total | $`7D/4`$ | $`3D/4`$ | $`5D/2`$ |
+
+For $`Q/D\to t\gt 0`$ fixed, the best total exceeds the call count by a positive multiple of $`D`$ precisely for $`t\gt 1`$. Above that crossover the optimum has $`D+o(D)`$ more direct outputs than conjugates. Direct copies alone first achieve a gain proportional to $`D`$ for $`t\gt 2`$. [Smaller gains](references/README.md#direct-and-conjugate-outputs-from-samples) are possible below both thresholds.
+
+**What if only a classical record survives the queries?** Now let $`k`$ count all requested outputs. For $`D,k\to\infty`$ and $`Q/(D\sqrt{k})\to C\gt 0`$ finite, the [optimal joint fidelity](science/threshold/classical.md) tends to $`\exp(-1/C^2)`$ for every split. In this limit even an entangled decoder cannot improve on estimating one ray and preparing the requested product. With quantum information retained, $`(2+o(1))\sqrt{Dk}`$ calls suffice at fixed fidelity for every split.
+
 ## The smallest mixed-order example
 
 These are outward bounds on the optimal **mean joint squared fidelity** with $`k`$ copies of the indicated state. The device dimension is three. Each task is optimized over both query directions and the option of skipping the call.
