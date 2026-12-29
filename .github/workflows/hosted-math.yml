@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: 'e44ad238d0c307fd6940207e0579606e56519f44'
+      CAPTURE_REVISION: '4b08b1588038f91ada29665d1003acc13321bed7'
       PROOF_PAGE: 'science/threshold/window.md'
     steps:
       - name: Check out validation helper source
