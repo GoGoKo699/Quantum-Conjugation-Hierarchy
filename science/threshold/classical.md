@@ -32,7 +32,7 @@ Thus the minimum cost for fixed joint fidelity $`0\lt \alpha\lt 1`$ is
 Q_{\mathrm{cl}}(\alpha)=(1+o(1))\frac{D\sqrt k}{\sqrt{\log(1/\alpha)}}.
 ```
 
-In the [unrestricted model](README.md) one can produce $`k`$ copies of each kind and discard the surplus for $`(2+o(1))\sqrt{Dk}`$ calls at fixed fidelity. The separation in query cost is at least of order $`\sqrt D`$. For some splits it is larger. This comparison uses only the balanced construction.
+In the [unrestricted model](README.md) one can produce $`k`$ copies of each kind and discard the surplus for $`(2+o(1))\sqrt{Dk}`$ calls at fixed fidelity. The separation in query cost is at least of order $`\sqrt D`$. For some splits it is larger. This comparison uses only the balanced construction. For $`k/D\to\infty`$, the [surviving-memory theorem](memory.md) gives the sharp number of qubits needed between the queries and decoding at a fixed multiple of $`\sqrt{Dk}`$.
 
 We prove the interior formula. Monotonicity in $`Q`$ gives both endpoints and inversion gives the cost. The key distinction is between a cap about one estimate and the distance between two independent draws from the same posterior. The second will control the best entangled decoder.
 

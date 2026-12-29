@@ -9,6 +9,7 @@ The two vectors $`U\bar Ux`$ and $`\bar U Ux`$ are complex conjugates for a real
 | How many calls buy a given joint fidelity for a conjugated column or both batches? | [Sharp threshold and proof map](threshold/README.md) |
 | How should a query budget be divided between direct and conjugate copies? | [Unequal-batch theorem and optimal split](threshold/unequal.md) |
 | What survives when only a classical record reaches the decoder? | [The exact limiting fidelity](threshold/classical.md) |
+| How much quantum data must survive the last query? | [Memory threshold and the change of ordering](threshold/memory.md) |
 | When is run count insufficient? | [Word length and the same-index counterexample](threshold/words.md) |
 | Can a single query already reveal the difference in preparation quality? | [Qutrit certificates and the finite optimization](finite.md), then [the zero-call benchmark](zero.md) |
 | How can the processor prepare a whole batch? | [Transfer, amplification and query allocation](attainment.md) |
@@ -43,6 +44,8 @@ The symbols $`\asymp_j`$ and $`\Theta_j`$ permit positive multiplicative constan
 For $`y=\bar Ux`$ the [sharp threshold](threshold/README.md) is $`2\sqrt{Dk}`$ to leading order for every fixed desired joint fidelity in $`(0,1)`$ when both $`D,k\to\infty`$. No condition on $`k/D`$ is needed. The result holds pointwise after randomization and extends to the joint output $`(Ux)^{\otimes k}\otimes(\bar Ux)^{\otimes k}`$. The [ordered derivative bound](threshold/derivatives.md) and the [harmonic algorithm](threshold/harmonics.md) establish necessity and sufficiency.
 
 For $`m`$ direct and $`n`$ conjugate copies, [Theorem 4](threshold/unequal.md) identifies the cost through the minimum of $`(m-b)_+^2+4Db`$ over auxiliary conjugate counts $`b\ge n`$. The square root is the leading query budget in its stated growing regimes. The optimum can require producing surplus outputs. [Theorem 5](threshold/classical.md) gives the different law when the decoder receives only a classical record. At fixed fidelity its cost depends only on $`m+n`$ to leading order as $`D,m+n\to\infty`$.
+
+At $`k=m+n`$ with $`k/D\to\infty`$, [Theorem 6](threshold/memory.md) charges the quantum data kept after the last query. The naive strategy saves the entire symmetric output. A better one jointly measures spare direct and conjugate copies, then stores fluctuations around the estimated ray. The [lower bound](threshold/memory-converse.md) allows adaptive strategies that never generate spare copies.
 
 The sparse rate, fixed-count limit and critical profile require different quantifiers. The [theorem statements](threshold/README.md) give them together. For a fixed direct suffix $`U^s\bar Ux`$, appending or undoing it costs $`sk`$. This preserves the leading threshold and exponential rate for $`k=o(D)`$, but transfers the critical profile only for $`k=o(\sqrt D)`$.
 
@@ -221,6 +224,6 @@ For the mixed pair the difference is the state available **before** the conjugat
 
 For a single conjugated run one may always append direct letters at the cost of one call per letter per output. This accounts for the last-letter convention in the index. Exact preparation throughout means exact known gates are available, and the comparison uses the same draw as the verifier.
 
-The [critical profile](threshold/profile.md) gives a variational answer for the conjugated column when $`k=o(D^{2/3})`$ diverges. The general [unequal-batch critical window](threshold/unequal.md), the [fixed-conjugate interior curve](threshold/fixed.md), the finer transition at larger batch sizes and the best leading constant for $`\bar U Ux`$ remain open. So does a uniform multiplicative estimate for the unrooted fidelity of general words throughout the growing-copy range. The finite program specifies the exact value variationally and may be very large. The fixed-length results do not cover growing word lengths, elementary gate cost, restricted work registers or implementation on arbitrary external input.
+The [critical profile](threshold/profile.md) gives a variational answer for the conjugated column when $`k=o(D^{2/3})`$ diverges. The general [unequal-batch critical window](threshold/unequal.md), the [fixed-conjugate interior curve](threshold/fixed.md), the finer transition at larger batch sizes and the best leading constant for $`\bar U Ux`$ remain open. So does a uniform multiplicative estimate for the unrooted fidelity of general words throughout the growing-copy range. The finite program specifies the exact value variationally and may be very large. The fixed-length results do not cover growing word lengths, elementary gate cost, limits on peak workspace or implementation on arbitrary external input.
 
 [Prior work and bibliography](../references/README.md) · [Reproduce the checks](../verification/README.md) · [Learning map](../learning/README.md)

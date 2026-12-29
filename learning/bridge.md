@@ -168,6 +168,19 @@ Both endpoints $`z=0,2`$ give two outputs per dimension. At $`z=1`$ we gain half
 
 If the device is available today and the output is needed tomorrow, it matters what can be stored overnight. For $`k`$ outputs, keeping only an estimate of the ray gives [limiting score](../science/threshold/classical.md) $`1/e`$ at $`Q\sim D\sqrt{k}`$ when $`D,k`$ grow. The surprising part of the converse is that any classical record has the same ceiling, even if the decoder prepares all outputs jointly.
 
+### What is worth keeping overnight?
+
+Suppose $`k/D\to\infty`$ with $`D\to\infty`$ and $`Q\sim2.5\sqrt{Dk}`$. Keep one qubit per dimension plus the classical record. Ask first for all direct copies, then for half of each kind.
+
+The [memory formula](../science/threshold/memory.md#1-the-memory-law) uses the entropy $`g(z)`$ of a thermal mode of mean occupation $`z`$. For all direct copies substitute $`x=3/4`$ and $`y=5/4`$. The occupations are $`1/4`$ and zero. For half of each substitute $`x=y=\sqrt{17}/4`$. The two occupations are equal.
+
+```math
+g(1/4)\simeq0.902410,\qquad
+2g\left(\frac{5-\sqrt{17}}{2\sqrt{17}}\right)\simeq1.010237.
+```
+
+The same memory gives limiting success one in the first task and zero in the second. Measuring spare copies of opposite orientations together helps estimate the ray. Saving fluctuations of both orientations also takes space. Try $`Q\sim2.01\sqrt{Dk}`$ and $`1.7`$ qubits per dimension. The [ordering reverses](../science/threshold/memory.md#which-split-costs-more).
+
 ### Why the converse needs more than cloning
 
 A general processor can interleave all calls and correlate failures. To rule out an improvement one needs three steps beyond the symmetric-space identities.
