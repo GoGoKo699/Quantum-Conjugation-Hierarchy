@@ -12,7 +12,7 @@ Suppose, along a subsequence, a processor has mean fidelity bounded below by a f
 
 ```math
 \limsup(\log M)/d\lt \mathcal H_a(t(a,C_2)).
-\tag{5}
+\qquad\text{(5)}
 ```
 
 We will produce a set in $`\mathbb C^d`$ with incompatible upper and lower volume bounds. All small margins below are fixed before the dimension limit.
@@ -68,7 +68,7 @@ The [ordered derivative bound, equation (4)](derivatives.md#3-spectral-tails-fro
 \|\mathbf 1_{\{A\ge u\}}\Psi\|^2
 \le\frac{(j_0!)^2(eQ'/(2j_0))^{2j_0}}
 {\prod_{j=0}^{j_0-1}[u-j(D+2Q')]} .
-\tag{6}
+\qquad\text{(6)}
 ```
 
 The estimate survives final constant contractions. Here and below norms of functions use normalized Haar measure. On this degree space, $`A'-A= D D_{00}-\sum_{j=0}^d D_{jj}`$ commutes with $`A`$ and has norm at most $`dQ'`$ by summing the weights of the individual tensor factors. As $`Q'/k\to0`$ and $`\limsup Q'/\sqrt{Dk}\le C_1`$, choose $`C_1\lt C_*\lt C_2`$ and take $`u=C_*^2 kD/4`$. For fixed $`j_0`$ the limsup in (6) is bounded by $`(j_0!)^2(e/j_0)^{2j_0}(C_1/C_*)^{2j_0}`$, which tends to zero as $`j_0\to\infty`$. Therefore projection onto
@@ -86,7 +86,7 @@ Set $`u_b(v)=\|P_b\xi(v)\|^2`$ and $`s_b(v)=k(1-|\langle w_b,v\rangle|^2)/D`$. C
 ```math
 \|F_\chi\psi\|_2^2\ge c_0\gt 0,\qquad
 F_\chi\psi=\chi\,\langle \xi,\psi\rangle ,
-\tag{7}
+\qquad\text{(7)}
 ```
 
 where $`c_0`$ is independent of dimension. This follows by averaging with the squared branch norms as weights. The projected branch need not be physically realizable.
@@ -107,7 +107,7 @@ X_j\xi&=\sqrt{a_D}\,e_j^++\sqrt{b_D}\,e_j^-,\\
 Y_j\xi&=i\sqrt{a_D}\,e_j^+-i\sqrt{b_D}\,e_j^-,\\
 H\xi&=2d\,\xi-4\sqrt{a_Db_D}\sum_{j=1}^d e_j^{+-}.
 \end{aligned}
-\tag{8}
+\qquad\text{(8)}
 ```
 
 The second derivatives with two replacements inside one group cancel. Replacements across the two groups add. The extra term has norm $`4\sqrt{a_D b_D d}`$ by orthogonality. The real directional derivative of $`\xi`$ along any unit combination has norm one. Hence $`|\nabla u_b|\le2`$, and $`|\nabla s_b|\le2\sqrt{s_b/D}`$ by differentiation of the ray overlap. In particular $`|\nabla\chi|\le L`$ for a fixed constant, including when $`k/D`$ grows arbitrarily fast.
@@ -117,10 +117,12 @@ The second derivatives with two replacements inside one group cancel. Replacemen
 Let $`W`$ be the isometry of multiplication by $`\xi`$ from scalar to output-valued functions, so $`F_\chi=\chi W^\dagger`$. For smooth scalar $`h`$ the product rule gives
 
 ```math
-HW h=W(H+2d)h+\mathcal R h,\qquad
-\mathcal R h=(H\xi-2d\xi)h
+\begin{aligned}
+HW h&=W(H+2d)h+\mathcal R h,\\
+\mathcal R h&=(H\xi-2d\xi)h
 -2\sum_j[(X_j\xi)X_jh+(Y_j\xi)Y_jh].
-\tag{9}
+\end{aligned}
+\qquad\text{(9)}
 ```
 
 The single-replacement vectors are orthonormal across groups and indices. Consequently $`\|\mathcal R h\|_2\le2\sqrt d\,\|h\|_2+\sqrt8\|\nabla h\|_2`$. Indeed the derivative combinations are $`\sqrt{a_D}(X_j+iY_j)h`$ and $`\sqrt{b_D}(X_j-iY_j)h`$. This keeps the cross term in (8) at lower order.
@@ -134,17 +136,19 @@ Fix the chart and the range obtained in Section 3. Among all unit vectors in $`E
 because $`H\psi`$ belongs to the same low space and output range. Move $`H`$ to the first slot and apply (9). Taking real parts and integrating by parts gives the exact identity
 
 ```math
+\begin{aligned}
 \|\nabla(\chi u)\|_2^2+2d\lambda
-=\lambda\langle\psi,H\psi\rangle+\|u\nabla\chi\|_2^2
--\mathrm{Re}\langle\mathcal R(\chi^2u),\psi\rangle .
-\tag{10}
+&=\lambda\langle\psi,H\psi\rangle+\|u\nabla\chi\|_2^2\\
+&\quad-\mathrm{Re}\langle\mathcal R(\chi^2u),\psi\rangle .
+\end{aligned}
+\qquad\text{(10)}
 ```
 
 Here $`\mathrm{Re}\langle\nabla(\chi^2u),\nabla u\rangle=\|\nabla(\chi u)\|_2^2-\|u\nabla\chi\|_2^2`$. From (8), $`\|\nabla u\|_2\le\|\nabla\psi\|_2+\sqrt{2d}=O(\sqrt D)`$. Thus the two error terms on the right of (10) are $`O(1)`$ and $`O(\sqrt D)`$ respectively. Since $`\lambda\ge c_0`$, the normalized scalar function $`h=F_\chi\psi/\|F_\chi\psi\|_2`$ satisfies
 
 ```math
 \|\nabla h\|_2^2\le C_2^2D-2d+o(D).
-\tag{11}
+\qquad\text{(11)}
 ```
 
 Only the lower-order error is divided by the success probability. Bounding the energy globally and dividing the entire bound by that probability would lose the fixed-fidelity result.
@@ -162,10 +166,12 @@ These quantities are defined by the real and imaginary parts of $`\bar h\nabla h
 The right commutators are $`[X_j,Y_j]=(2i/k)(D_{jj}-D_{00})`$. With inner products linear in the second argument, integration by parts gives
 
 ```math
+\begin{aligned}
 \sum_j\mathrm{Im}\langle X_j h,Y_j h\rangle
-=\left\langle h,\frac{d D_{00}-\sum_{j=1}^d D_{jj}}{k}h\right\rangle
-=d(b_D-a_D)+O(dQ'/k).
-\tag{12}
+&=\left\langle h,\frac{d D_{00}-\sum_{j=1}^d D_{jj}}{k}h\right\rangle\\
+&=d(b_D-a_D)+O(dQ'/k).
+\end{aligned}
+\qquad\text{(12)}
 ```
 
 On degree at most $`Q'`$ the unscaled numerator has weights between $`-dQ'`$ and $`dQ'`$. Taking the inner product with the mixed target adds $`d(n-m)`$ to each weight. The cutoff is invariant under all diagonal right phases. Thus it preserves the interval of weights. No definite charge assumption on the branch is required.
@@ -173,10 +179,12 @@ On degree at most $`Q'`$ the unscaled numerator has weights between $`-dQ'`$ and
 The imaginary part in (12) is a sum of products of modulus and phase derivatives, with a quarter rotation of the $`X,Y`$ components. Its absolute value is bounded by $`\sqrt{IJ}`$. Combining with (11) yields
 
 ```math
-I+J\le (C_2^2-2+o(1))d,\qquad
-IJ\ge((a-b)^2-o(1))d^2,\qquad
-I\le (1/t(a,C_2)+o(1))d .
-\tag{13}
+\begin{aligned}
+I+J&\le (C_2^2-2+o(1))d,\\
+IJ&\ge((a-b)^2-o(1))d^2,\\
+I&\le (1/t(a,C_2)+o(1))d .
+\end{aligned}
+\qquad\text{(13)}
 ```
 
 The last step uses the larger root in (1). For exact balance the phase bound gives zero at leading order. Then the first inequality alone gives the stated bound on $`I`$.
@@ -187,7 +195,7 @@ Use the [chart of Section 2.1](memory.md#21-a-common-chart-for-both-groups) cent
 
 ```math
 S=\{z: |z|^2\le 2KD,\quad \|P\xi(v(z))\|^2\ge\delta\}.
-\tag{14}
+\qquad\text{(14)}
 ```
 
 Indeed $`1-|\langle w,v\rangle|^2\le2KD/k=o(1)`$ implies the radius bound for all sufficiently large dimensions. Denote the volume of $`S`$ by $`V`$.
@@ -231,7 +239,7 @@ Using Stirling yields the necessary volume
 
 ```math
 \boxed{\displaystyle \liminf\frac{\log V}{d}\ge 1+\log t(a,C_2).}
-\tag{15}
+\qquad\text{(15)}
 ```
 
 The [decoder bound](memory-volume.md) forces a strictly smaller exponent under (5). Together the bounds rule out a nonvanishing score.

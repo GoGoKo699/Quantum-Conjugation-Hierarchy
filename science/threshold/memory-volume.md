@@ -23,7 +23,7 @@ Use the positive block argument in [King, Lemma 2, equations (19)–(24)](https:
 ```math
 \left\|\sum_i A_i\otimes B_i\right\|_{S^p}
 \le\left\|\sum_i\beta_i A_i\right\|_{S^p}.
-\tag{16}
+\qquad\text{(16)}
 ```
 
 Indeed take a block row $`R`$ with blocks $`(\beta_i A_i)^{1/2}`$, put $`F=R\otimes I`$ and $`H_0=\mathrm{diag}(I\otimes B_i/\beta_i)`$. The trace Lieb–Thirring inequality gives
@@ -41,7 +41,7 @@ For $`f(z_1,z')\ge0`$ put $`g(z_1)=\|f(z_1,\cdot)\|_r`$. Applying (16) to a step
 ```math
 \|T_{\tau,j} f\|_{S^p}\le K_\tau^{j-1}\|T_{\tau,1} g\|_{S^p}
 \le K_\tau^j\|f\|_r .
-\tag{17}
+\qquad\text{(17)}
 ```
 
 Here one uses monotonicity of the Schatten norm on positive operators in the positive order. Approximate by nonnegative step functions on product partitions. For $`\tau\gt 0`$ Hölder bounds the trace norm of the output by a finite multiple of $`\|f\|_r`$, and $`g`$ depends continuously in $`L^r`$ on $`f`$. For $`\tau=0`$ the assertion follows by taking $`\tau\downarrow0`$ after the bound below. Products of one-coordinate tests give the reverse norm inequality.
@@ -68,7 +68,7 @@ Let $`f_s(z)=s^{-1}\exp(-|z|^2/s)`$ for $`s\gt 0`$. Every circular Gaussian root
 ```math
 \|T_{0,j}f\|_{S^p}\le K_0^j\|f\|_r,\qquad
 K_0=\sup_{s\gt 0}\frac{\|T_{0,1} f_s\|_{S^p}}{\|f_s\|_r}.
-\tag{18}
+\qquad\text{(18)}
 ```
 
 Finiteness in the regime used next follows from the scalar calculation. The proof establishes the formula even when the optimal Gaussian parameters of the regularized problem depend on $`\tau`$.
@@ -79,7 +79,7 @@ For $`s\gt 0`$, pairing the integration variables $`l`$ and $`1-l`$ in $`G(u)=1+
 
 ```math
 \mathcal H_a(s)=2+\int_0^1\log\!\big[l(1-l)+s(a(1-l)+bl)\big]\,dl.
-\tag{19}
+\qquad\text{(19)}
 ```
 
 Indeed $`(u+l)(v_*+1-l)=l(1-l)+as(1-l)+bs l`$. Thus $`\mathcal H_a(e^y)`$ is strictly convex with derivative strictly between zero and one, including for a pure target. It is strictly increasing. The function and its derivative are continuous in $`a`$ at fixed $`s\gt 0`$, by the explicit occupations and bounded convergence for the derivative.
@@ -115,7 +115,7 @@ The supporting line from (19) makes $`s_0`$ the maximizer of $`\log s-\lambda\ma
 \frac{\log K_0}{\epsilon}\le
 1+\log s_0-\lambda\mathcal H_{\alpha_0}(s_0)
 +2\lambda\left(1-\frac{\log p}{p-1}\right).
-\tag{20}
+\qquad\text{(20)}
 ```
 
 This used $`\log r/(r-1)\le1`$. The last error tends to zero uniformly in the fraction. Indeed $`\alpha_0(1-l)+(1-\alpha_0)l\ge l(1-l)`$ in (19), so $`1\lt \lambda\le1+1/s_0`$.
@@ -142,7 +142,7 @@ For fixed $`L\gt 0`$ and $`d\gt L/2`$, choose $`\epsilon=\sqrt{L/(2d)}/\lambda`$
 \limsup \frac{\log M}{d}\le\mathcal H_a(s_0)
 \quad\Longrightarrow\quad
 \limsup\frac{\log V}{d}\le1+\log s_0 .
-\tag{21}
+\qquad\text{(21)}
 ```
 
 The [strict rank hypothesis (5)](memory-converse.md#3-what-a-successful-processor-must-supply) permits choosing $`s_0\lt t(a,C_2)`$ close enough to $`t(a,C_2)`$ to satisfy this premise. Equations (15) and (21) contradict one another. Thus no subsequence of processors can retain a positive mean joint score at a strictly lower rate. The proof never assumes a product decoder, separate storage of the two groups or a physical estimate of the ray by the original encoder.

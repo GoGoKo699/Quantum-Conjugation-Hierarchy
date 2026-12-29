@@ -73,7 +73,7 @@ Both occupations $`u,v_*`$ are nonnegative. They satisfy $`u(1+v_*)=as`$ and $`v
 ```math
 \frac1t+(a-b)^2t=C^2-2,\qquad
 R(a,C)=\mathcal H_a(t)/\log 2 .
-\tag{1}
+\qquad\text{(1)}
 ```
 
 Indeed $`1/t`$ is the larger root of $`z^2-(C^2-2)z+(a-b)^2=0`$ and $`w(t)=C\sqrt t`$. For a pure batch this gives $`C=\sqrt t+1/\sqrt t`$, $`R=g(t)`$. For a balanced target $`t=1/(C^2-2)`$ and $`R=2g((\sqrt{1+2t}-1)/2)`$.
@@ -110,7 +110,7 @@ In particular, denoting the two-block embedding by $`J`$, we have
 ```math
 J\xi(v(z))\ \simeq\ |\sqrt{a_D}\,z\rangle\otimes|\sqrt{b_D}\,\bar z\rangle
 =:\psi_{a_D}(z)
-\tag{2}
+\qquad\text{(2)}
 ```
 
 with uniform vanishing norm error on these regions. Always use the finite proportions in the kets. Merely replacing them by their limits in (2) could cause a nonvanishing norm error.
@@ -132,10 +132,13 @@ This noise law is consistent with [Cerf and Iblisdir’s phase-conjugated input 
 Report $`v(\widehat z)`$ with an arbitrary fallback if the estimate leaves the coordinate domain. With probability tending to one both squared norms are $`O(D)`$. Taylor expansion on that region gives
 
 ```math
+\begin{aligned}
 \frac{k}{D}(1-|\langle v(z),v(\widehat z)\rangle|^2)
-=\frac{|Z|^2}{D}+O(D/k)
-\ \longrightarrow\ s=\frac1{(\sqrt{\alpha-a-\eta}+\sqrt{\alpha-b})^2}
-\tag{3}
+&=\frac{|Z|^2}{D}+O(D/k)
+\\
+&\longrightarrow\ s=\frac1{(\sqrt{\alpha-a-\eta}+\sqrt{\alpha-b})^2}
+\end{aligned}
+\qquad\text{(3)}
 ```
 
 in probability. In fact the inner product is $`1-|Z|^2/(2k)+i\mathrm{Im}\langle z,\widehat z\rangle/k+O(D^2/k^2)`$. Total variation convergence of the measurement laws is sufficient here. No moment convergence with an unbounded scaling is assumed. This construction includes exact balance without dividing by the difference of the spare counts.
@@ -154,9 +157,11 @@ changes the annihilation operators to $`c_\theta A-h_\theta B^\dagger`$ and $`c_
 This computation selects the squeezing parameter. Concentration of the scaled error in (3) suffices for the actual code, even for a non-Gaussian posterior. Recenter the retained target at the reported ray, so its new coordinate $`z'`$ satisfies $`|z'|^2/d\to s`$ in probability. In (2) apply the same squeeze to every mode pair. For fixed $`z'`$ the two expected **total** occupation counts divided by $`d`$ are
 
 ```math
-h_\theta^2+(c_\theta\sqrt{a_D}-h_\theta\sqrt{b_D})^2 |z'|^2/d,\qquad
-h_\theta^2+(c_\theta\sqrt{b_D}-h_\theta\sqrt{a_D})^2 |z'|^2/d .
-\tag{4}
+\begin{aligned}
+&h_\theta^2+(c_\theta\sqrt{a_D}-h_\theta\sqrt{b_D})^2 |z'|^2/d,\\
+&h_\theta^2+(c_\theta\sqrt{b_D}-h_\theta\sqrt{a_D})^2 |z'|^2/d .
+\end{aligned}
+\qquad\text{(4)}
 ```
 
 They tend to $`u(s),v_*(s)`$, respectively, by the same covariance calculation. The variance of each total is $`O(d+|z'|^2)`$. Indeed each one-mode marginal is a displaced thermal state with thermal mean $`h_\theta^2`$ and displacement $`\mu`$ as in (4). Its number variance is $`h_\theta^2(1+h_\theta^2)+(1+2h_\theta^2)|\mu|^2`$ by expansion of the displaced number operator. Distinct pairs are independent for a fixed coordinate. This estimate is uniform even if most of the displacement lies in one direction.
