@@ -140,15 +140,21 @@ To obtain exact output, attenuate each $`1/\sqrt{6}`$ to $`\sin(\pi/10)`$ with a
 
 ## Two orders, one budget
 
-In the first order $`U\bar Ux`$, a source batch of $`x`$ is free. In $`\bar U Ux`$, a batch of $`Ux`$ must first be produced. The [batch schedule](../science/attainment.md#budget-and-induction) prices those roles differently. For words with a conjugate letter and $`1\le k\le D`$, count sign runs in application order and add one when the final applied letter is conjugated. The resulting index $`a`$ enters the achievable contribution $`Q^a/(kD^{a-1})`$ to the root score.
+In the first order $`U\bar Ux`$, a source batch of $`x`$ is free. In $`\bar U Ux`$, the staged algorithm first prepares a batch of $`Ux`$. The [batch schedule](../science/attainment.md#budget-and-induction) prices those roles differently. For words with a conjugate letter and $`1\le k\le D`$, count sign runs in application order and add one when the final applied letter is conjugated. The resulting index $`a`$ enters the achievable contribution $`Q^a/(kD^{a-1})`$ to the root score.
 
-Take $`Q=\lfloor C\sqrt{kD}\rfloor`$, with $`C`$ fixed and large enough for exact preparation of the first order. For the second order $`a=3`$. Ignoring integer rounding at the level of scaling, its contribution is
+Take $`k\to\infty`$, $`k=o(D)`$ and $`Q=\lfloor C\sqrt{kD}\rfloor`$ with any fixed $`C\gt 2`$. The [sharp threshold](../science/threshold/README.md) allows exact preparation of the first order for sufficiently large $`D`$. The final direct calls cost just $`k=o(\sqrt{kD})`$. For the second order $`a=3`$. Ignoring integer rounding at the level of scaling, its contribution is
 
 ```math
 \frac{(C\sqrt{kD})^3}{kD^2}=C^3\sqrt{k/D}.
 ```
 
-As $`k/D`$ tends to zero, this exceeds the baseline order $`k/D`$ but still tends to zero. The [matching upper bound](../science/README.md) gives $`-\log F^\star=(k/2)\log(D/k)+O_C(k)`$ for the second order. Multiplicative constants on the root become additive terms of order $`k`$ in the logarithm. This leaves the limiting fidelity at a fixed multiple of the threshold unresolved.
+As $`k/D`$ tends to zero, this exceeds the baseline order $`k/D`$ but still tends to zero. The [matching upper bound](../science/README.md) gives $`-\log F^\star=(k/2)\log(D/k)+O_C(k)`$ for the second order. Multiplicative constants on the root become additive terms of order $`k`$ in the logarithm. For the second order the optimal constant at its own scale $`(kD^2)^{1/3}`$ remains open.
+
+### Why taking the root can hide the answer
+
+Take a single conjugated column. At $`Q/\sqrt{Dk}\to1`$ the optimal joint score is $`(e^{3/4}/4+o(1))^k`$ in the same sparse regime. The base is about 0.529. At ratio 2 the limiting root is one, even though the joint score can still tend to zero. To see what the root misses, consider $`k=o(D^{2/3})`$ and round $`2\sqrt{Dk}`$ to the nearest query. The [limiting score](../science/threshold/profile.md) at this particular budget is at least 0.6485748. A ratio alone cannot specify that budget to within $`o(\sqrt D)`$ calls.
+
+The [harmonic algorithm](../science/threshold/harmonics.md) also explains why the original states can be kept. Before discarding anything the processor has overlap $`\sqrt w`$ with the entire direct and conjugate product, where $`w`$ is the retained weight. Testing both halves therefore gives probability $`w`$. Keeping fewer registers can only improve the score.
 
 ### Why the converse needs more than cloning
 

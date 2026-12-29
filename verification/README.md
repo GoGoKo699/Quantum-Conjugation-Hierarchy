@@ -4,13 +4,19 @@ The [one-query separation](../science/finite.md) has a finite certificate. Every
 
 ## Run the suite
 
-Use Python 3.10 or newer from the repository root. The scripts need only the standard library and run offline with no solver, random seed, or input files. They were tested with Python 3.12.16.
+Use Python 3.10 or newer from the repository root. Choose one command. The full run includes the standard-library checks.
 
 ```sh
+# Exact arithmetic and rigorous enclosures. No installation needed.
 python3 -B verification/run.py
+
+# Full suite, including numerical tests. Requires NumPy.
+python3 -B verification/run.py --full
 ```
 
-The [runner](run.py) starts each check in a separate process, stops on the first failure and prints `All checks passed.` on success. To reproduce a single check, substitute its filename for `run.py` in the command.
+The [runner](run.py) starts each check in a separate process, limits BLAS threading, and stops on the first failure. It prints `All checks passed.` only after all selected checks pass. The full run fails if NumPy is unavailable. Both runs work offline. The numerical tests use fixed seeds. The reference environment uses Python 3.12.16 and NumPy 2.3.5. To reproduce one check, run the corresponding file directly with `python3 -B` and assertions enabled.
+
+### Standard-library checks
 
 | Script | Expected result | Mathematical question |
 |---|---|---|
@@ -20,6 +26,17 @@ The [runner](run.py) starts each check in a separate process, stops on the first
 | [gaussian.py](gaussian.py) | 119,743 matching lists, 5 repeated-mode cases, 255 batches and 22,200 stages | Do partial contractions, cycle counts and amplification factors survive finite tests? |
 | [transfer.py](transfer.py) | 8,736 signed permutation cases and 4 rational projector inversions | Does the reconstruction for one repeated device recover the identity? |
 | [zero.py](zero.py) | 208 spectra, 16,400 binomial cases and 8 crossover enclosures | Do the formulas for the best fixed guess agree? |
+| [threshold.py](threshold.py) | 205 Jacobi distributions, 48 radial spectra, 1,512 reflection transfers and $`G(0)\gt 0.6485748`$ | Does the paired construction have the predicted mass, and what is certified at the center? |
+| [branching.py](branching.py) | 104,328 branching blocks, 33,944 signs tested in spectral coordinates | Are both query directions, missing rows and the critical cancellation consistent? |
+
+### Additional checks in the full run
+
+| Script | Expected result | Mathematical question |
+|---|---|---|
+| [flow.py](flow.py) | 120 tilted steps, 1,329 packet rotations and 13 integrals | Are outgoing masses available and angular budgets respected at support boundaries? |
+| [harmonics.py](harmonics.py) | 9 paired outputs and 30 sparse circuits | Does the physical encoding, query sequence and decoding work on complex amplitudes? |
+| [derivatives.py](derivatives.py) | 108 shear tests, 68 mixed tensors, 20,432 weighted norms, 223 histories and 170 word tests | Do derivatives obey the degree cutoff, and do merging histories remain orthogonal? |
+| [window.py](window.py) | 176 direct and 168 dual blocks, with 88 tests of the column identity | Do tensor coordinates give the same progress increments and signs as the proof? |
 
 ## Read the one-query certificates
 
@@ -54,10 +71,26 @@ The amplification check in [gaussian.py](gaussian.py) uses an integer cosine rec
 
 **Zero calls.** The [spectral proof](../science/zero.md) predicts a unique optimum on the input line. The checks compare the beta sum with the partial binomial row, verify unit trace with multiplicities and test strict ordering of the sector eigenvalues. At $`k=D^2`$ the ratio to the uniform symmetric guess divided by $`\sqrt{k}`$ approaches an integral. Directed rounding and integrated Taylor bounds enclose both quantities. At $`D=1024`$ the difference is below 0.003.
 
+## Check the sharp threshold
+
+**Harmonic weights.** The [paired construction](../science/threshold/harmonics.md) groups levels by their trace-free parts. For counts $`n`$ and $`n+b`$, set $`a=D-2`$. The verifier expands $`s^n`$ in $`P_j^{(a,b)}(2s-1)/P_j^{(a,b)}(1)`$, where $`s`$ is a squared inner product. The Jacobi coefficients are positive, sum to one and must recover both moments for either order of the counts. In the equal case, a second calculation forms the radial operator in the symmetric occupation basis and evaluates its polynomial spectral projectors on the initial vector. Agreement is required at **every** level. The controlled reflection test uses the scaled input $`(1,B\sqrt{(h+1)(D+h-1)})`$ to make the masses rational, including when part of the upper amplitude must bypass the reflection.
+
+**Physical circuits.** The tensor simulation reconstructs the whole paired product for $`k=2`$ in dimensions 3, 4 and 5. Two edges share the middle level. The [sparse circuit](../science/threshold/sparse.md) also tests a source $`v=Ux`$ and run $`V=U^2`$ built from the same device. It tracks query directions, both flags, and the unnormalized successful output. Both kinds of circuit require errors below $`10^{-12}`$. The transport checks split quadrature at support boundaries and verify the nonnegative masses after each matching. They integrate the sparse rate and [radial cost](../science/threshold/transport.md) separately.
+
+**Upper bounds.** The [ordered derivative](../science/threshold/derivatives.md) tests build matrix-unit generators in mixed tensor powers. The [chain](../science/threshold/chain.md) checks include 23 pairs of histories that reconverge at a common terminal level. Fourier differentiation of the entire [word projector](../science/threshold/words.md) checks the phase cancellation for words including seven successive conjugated letters.
+
+**Critical window.** The [progress estimate](../science/threshold/window.md) uses the column identity
+
+```math
+D J_+P_l=(J_+e)b^\dagger+J_+P_l(R+DI)-S J_+P_l.
+```
+
+In dimension 21, the exact test enumerates both one-box rules through signature norm 10, including 64,132 blocks missing the distinguished row. In the numerical test, swaps and contractions on ordinary tensor coordinates reconstruct the two spectral projections independently of the rational residues. The identity must hold on all 88 eligible blocks within $`10^{-8}`$. Reversing both remainder signs must fail in 78 of them. At the [profile center](../science/threshold/profile.md), the separate lower certificate uses $`a=3/5`$, alternating series and Machin's formula for $`\pi`$. This certifies a lower bound, leaving the precise value open.
+
 ## What still depends on the proofs
 
 For the [many-output bound](../science/many.md), small conditional lengths and the entire Taylor tail must be controlled in the tested norm. The [construction](../science/transport.md) accounts for particles left at the source and for the boundary of the occupation cutoff. The [qubit argument](../science/qubit.md) restricts each local box to its shell before using its density bound. A box crossing the singular point would invalidate that estimate.
 
-The finite witnesses enclose the optima without identifying exact optimizer matrices. The small-copy result allows constants on the $`k`$th root. The leading logarithm and two-letter refinements have their own regimes. The limiting curve at a fixed multiple of the threshold remains open.
+The finite witnesses enclose the optima without identifying exact optimizer matrices. The [sharp threshold](../science/threshold/README.md) is an asymptotic theorem for one conjugated column and the paired output. The general word theorem compares $`k`$th roots up to constants. The optimal constant for $`\bar U Ux`$ and the dense-batch critical profile remain open.
 
 [Scientific statements](../science/README.md) · [Learning route](../learning/README.md) · [Literature comparison](../references/README.md) · [Repository](../README.md)

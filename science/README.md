@@ -6,6 +6,8 @@ The two vectors $`U\bar Ux`$ and $`\bar U Ux`$ are complex conjugates for a real
 
 | Question | Route |
 |---|---|
+| How many calls buy a given joint fidelity for a conjugated column or both batches? | [Sharp threshold and proof map](threshold/README.md) |
+| When is run count insufficient? | [Word length and the same-index counterexample](threshold/words.md) |
 | Can a single query already reveal the difference in preparation quality? | [Qutrit certificates and the finite optimization](finite.md), then [the zero-call benchmark](zero.md) |
 | How can the processor prepare a whole batch? | [Transfer, amplification and query allocation](attainment.md) |
 | What prevents a better adaptive strategy? | [Independent inputs](gaussian-setup.md) → [derivative bounds](intervals.md) → [joint test](gaussian.md) → [one repeated draw](reuse.md) |
@@ -34,6 +36,14 @@ a=R+\mathbf1_{\{\sigma_j=-\}} .
 
 The symbols $`\asymp_j`$ and $`\Theta_j`$ permit positive multiplicative constants depending only on the fixed length. Logarithms are natural unless specified. All claims use the [same query model](../README.md).
 
+### Sharp results for a conjugated column
+
+For $`y=\bar Ux`$ the [sharp threshold](threshold/README.md) is $`2\sqrt{Dk}`$ to leading order for every fixed desired joint fidelity in $`(0,1)`$ when both $`D,k\to\infty`$. No condition on $`k/D`$ is needed. The result holds pointwise after randomization and extends to the joint output $`(Ux)^{\otimes k}\otimes(\bar Ux)^{\otimes k}`$. The [ordered derivative bound](threshold/derivatives.md) and the [harmonic algorithm](threshold/harmonics.md) establish necessity and sufficiency.
+
+The sparse rate, fixed-count limit and critical profile require different quantifiers. The [theorem statements](threshold/README.md) give them together. For a fixed direct suffix $`U^s\bar Ux`$, appending or undoing it costs $`sk`$. This preserves the leading threshold and exponential rate for $`k=o(D)`$, but transfers the critical profile only for $`k=o(\sqrt D)`$.
+
+### General words up to the dimension
+
 **Theorem A.** For a word containing a minus, uniformly over integers $`1\le k\le D`$ and $`Q\ge0`$,
 
 ```math
@@ -55,7 +65,7 @@ For an all-direct word let $`t=\min(k,\lfloor Q/j\rfloor)`$. Then
 
 At $`t=k`$ the optimum is exactly one. Before this point a matching construction uses exact copies followed by symmetric cloning.
 
-**Meaning of sharpness.** For each fixed $`k`$, (1) determines the order of $`F^\star`$ itself with constants depending on $`j,k`$. For growing $`k`$, raising the two sides to the $`k`$th power leaves a factor exponential in $`k`$. When the right-hand side vanishes, the leading logarithm has relative error $`o(1)`$. The result does not identify the precise transition where that quantity is of order one.
+**Meaning of sharpness.** For each fixed $`k`$, (1) determines the order of $`F^\star`$ itself with constants depending on $`j,k`$. For growing $`k`$, raising the two sides to the $`k`$th power leaves a factor exponential in $`k`$. When the right-hand side vanishes, the leading logarithm has relative error $`o(1)`$. Equation (1) alone does not identify the transition. Even at $`k=D`$ the [length obstruction](threshold/words.md) separates two words of equal index at the same budget.
 
 For fixed $`k`$ and any word with a minus one may write the simpler equivalent
 
@@ -82,10 +92,12 @@ G_a=(kD^{a-1})^{1/a}.
 | $`Q_0\ll Q\ll G_a`$ | $`-\log F^\star=ak\log(G_a/Q)+O_j(k)`$. |
 | $`Q\ge C_j G_a`$ | The deterministic batch construction prepares all $`k`$ copies exactly with arbitrary exact known gates. |
 
+The [sparse construction](threshold/sparse.md) gives explicit sufficient leading constants when $`k`$ diverges. In particular any fixed $`c\gt 2`$ suffices at $`Q\sim cG_2`$ for $`U\bar Ux`$. For $`\bar U Ux`$ any fixed $`c\gt 3`$ suffices at $`Q\sim cG_3`$. Only the first of these constants has a matching converse.
+
 For a pair of words obtained by flipping every sign, let $`a`$ be the smaller index. At a sufficiently large fixed multiple of $`G_a`$ the easier batch is exact, and
 
 ```math
--\log F^\star_{\rm harder}=\frac{k}{a}\log(D/k)+O_{j,C}(k).
+-\log F^\star_{\mathrm{harder}}=\frac{k}{a}\log(D/k)+O_{j,C}(k).
 ```
 
 This follows by inserting the budget into the law for index $`a+1`$. This statement also covers $`a=1`$, using $`jk`$ direct calls on the easy side.
@@ -177,7 +189,7 @@ An additive $`O(1/D)`$ collision error can exceed the entire joint fidelity. The
 The resulting inequality, for $`u=k/D`$ sufficiently small, is
 
 ```math
-F^\star_{\rm rep}(D,k,Q)
+F^\star_{\mathrm{rep}}(D,k,Q)
 \le C_j^k\max_{0\le t\le k} u^t B_{k-t},
 ```
 
@@ -205,6 +217,6 @@ For the mixed pair the difference is the state available **before** the conjugat
 
 For a single conjugated run one may always append direct letters at the cost of one call per letter per output. This accounts for the last-letter convention in the index. Exact preparation throughout means exact known gates are available, and the comparison uses the same draw as the verifier.
 
-The sharp limiting fidelity for $`Q`$ a fixed constant times the query threshold with $`k`$ growing is open. So is a multiplicative estimate with universal constants for the unrooted fidelity throughout the growing-copy range. The finite program specifies the exact value variationally and may be very large. The fixed-length results do not cover growing word lengths, elementary gate cost, restricted work registers or implementation on arbitrary external input.
+The [critical profile](threshold/profile.md) gives a variational answer for the conjugated column when $`k=o(D^{2/3})`$ diverges. The finer transition at larger batch sizes and the best leading constant for $`\bar U Ux`$ remain open. So does a uniform multiplicative estimate for the unrooted fidelity of general words throughout the growing-copy range. The finite program specifies the exact value variationally and may be very large. The fixed-length results do not cover growing word lengths, elementary gate cost, restricted work registers or implementation on arbitrary external input.
 
 [Prior work and bibliography](../references/README.md) · [Reproduce the checks](../verification/README.md) · [Learning map](../learning/README.md)
