@@ -1,8 +1,28 @@
 # Quantum Conjugation Hierarchy
 
-**Does the order of a unitary and its complex conjugate matter if the only goal is to prepare a state?** Yes. The difference already appears with one query to a single Haar-random qutrit unitary and one output.
+**How many calls to a unitary and its adjoint does it take to prepare many copies of a conjugated state?** For a prescribed column the sharp cost at any fixed joint fidelity strictly between zero and one is
 
-Fix a basis vector $`x`$. Draw one $`U`$ from Haar measure on $`\mathrm U(D)`$ and reuse it throughout. The processor can query $`U`$ or $`U^\dagger`$, including controlled uses. It has no conjugate oracle. It may use adaptive measurements, arbitrary known gates and unlimited private memory. All branches count. A bar means entrywise conjugation in the prescribed basis.
+```math
+\boxed{Q=(2+o(1))\sqrt{Dk}.}
+```
+
+Write $`v=Ux`$ for a column of the unknown matrix. The dimension $`D`$ and the number of outputs $`k`$ both grow, at any relative rate. **The same leading cost suffices for both batches together**, $`v^{\otimes k}\otimes\bar v^{\otimes k}`$, with every output tested together. Changing the order of the letters in a longer target can change even the exponent of the cost.
+
+## The whole batch must pass
+
+Fix a basis vector $`x`$. Draw one $`U`$ from Haar measure on $`\mathrm U(D)`$ and reuse it throughout. Each call uses $`U`$ or $`U^\dagger`$, with coherent bypass. The processor has no conjugate oracle. It may use adaptive measurements, arbitrary exact known gates and unlimited private memory. The budget counts the longest branch. A bar means entrywise conjugation in the prescribed basis.
+
+The score is the probability of passing all the pure-state tests on the same draw, averaged over draws and including failures. For either $`\bar v^{\otimes k}`$ or the paired product, the optimum tends to **zero** if $`\limsup Q/\sqrt{Dk}\lt 2`$ and to **one** if $`\liminf Q/\sqrt{Dk}\gt 2`$. The same guarantees hold for every device after randomization. A ratio tending to 2 alone fixes no joint score.
+
+| Regime | What can be calculated |
+|---|---|
+| $`k\to\infty`$, $`k=o(D)`$ | At $`Q/\sqrt{Dk}\to c\lt 2`$ the optimal $`k`$th root tends to $`u e^{1-u}`$, $`u=c^2/4`$. For $`c\gt2`$ exact preparation is eventually possible. |
+| Fixed $`k`$, $`Q/\sqrt D\to T`$ | The optimal score converges to the [finite control value](science/threshold/chain.md) $`V_k(T)`$. For one output it is $`\sin^2(\min\{T,\pi/2\})`$. |
+| $`k\to\infty`$, $`k=o(D^{2/3})`$ | At $`Q=2\sqrt{Dk}+t\sqrt D+o(\sqrt D)`$ the score tends to a [continuous profile](science/threshold/profile.md) $`G(t)`$. At the center $`G(0)\ge0.6485748`$. |
+
+The [construction](science/threshold/harmonics.md) moves amplitude between neighboring components of the paired state. At $`k\gg D`$ it reaches fidelity tending to one with fewer than $`k`$ calls, while exact paired preparation requires at least $`2k`$. If a call instead supplies a **controlled reflection about the ray** of $`v`$, the corresponding leading threshold is $`\sqrt{Dk}`$ reflections.
+
+[Threshold theorems and proof map](science/threshold/README.md) · [Why adaptive strategies cannot beat 2](science/threshold/derivatives.md) · [General word bounds](science/README.md)
 
 ## The smallest mixed-order example
 
@@ -19,7 +39,7 @@ An acceptance threshold of $`0.503`$ separates the one-output tasks. For one out
 
 ## The joint law
 
-For a fixed word of length $`j`$ in $`U,\bar U`$, let $`y`$ be its action on $`x`$. Write $`F^\star`$ for the largest Haar mean of $`\langle y^{\otimes k}|\rho(U)|y^{\otimes k}\rangle`$ after at most $`Q`$ queries. Arbitrary correlations among the outputs are allowed.
+For a fixed word of length $`j`$ in $`U,\bar U`$, let $`y`$ be its action on $`x`$. Write $`F^\star`$ for the supremum of the Haar mean of $`\langle y^{\otimes k}|\rho(U)|y^{\otimes k}\rangle`$ after at most $`Q`$ queries. Arbitrary correlations among the outputs are allowed.
 
 Read the word in **application order**, rightmost matrix first. Let $`a`$ count the runs of equal signs, plus one if the **last applied** letter is conjugated. For any word containing a conjugated letter and $`1\le k\le D`$,
 
@@ -28,21 +48,23 @@ Read the word in **application order**, rightmost matrix first. Let $`a`$ count 
 \min\left\{1,\frac{k}{D}+\frac{Q^a}{kD^{a-1}}\right\}.}
 ```
 
-The comparison constants depend only on fixed word length. This controls the leading log when the root tends to zero. A universal multiplicative estimate for the unrooted fidelity at growing $`k`$ and the exact limiting curve at the threshold remain open.
+The constants depend only on the word length. This determines the leading logarithm when the root tends to zero. It cannot give a single sharp threshold for all words with the same $`a`$. At $`k=D`$ and $`Q=\lfloor2.1D\rfloor`$ the score tends to one for one conjugated letter and to zero for [seven consecutive conjugated letters](science/threshold/words.md). Both have $`a=2`$.
 
-For example, $`U\bar Ux`$ has $`a=2`$ and $`\bar U Ux`$ has $`a=3`$. At $`Q=\lfloor C\sqrt{kD}\rfloor`$ for sufficiently large fixed $`C`$ and $`k=o(D)`$, the former can be prepared exactly while the latter has
+For $`U\bar Ux`$ the index is 2. For $`\bar U Ux`$ it is 3. Take $`k\to\infty`$, $`k=o(D)`$ and $`Q\sim c\sqrt{kD}`$ for any fixed $`c\gt 2`$. The first target is eventually exact, while the second has
 
 ```math
-F^\star=\exp\left[-\frac{k}{2}\log(D/k)+O_C(k)\right].
+F^\star=\exp\left[-\frac{k}{2}\log(D/k)+O_c(k)\right].
 ```
+
+At the larger scale $`(kD^2)^{1/3}`$, a [two-stage construction](science/threshold/sparse.md) achieves exact preparation of $`\bar U Ux`$ with leading constant 3. Whether an adaptive processor can improve that constant is open.
 
 The two ideal states are complex conjugates, so a measurement with real effects gives the same probabilities on both. The separation concerns preparing the states coherently.
 
-[Full statements and proof guide](science/README.md) includes all-direct words, [more outputs than dimensions](science/many.md), the [qubit logarithmic correction](science/qubit.md) and exact preparation costs.
+The [proof guide](science/README.md) covers all-direct words, [more outputs than dimensions](science/many.md), the [qubit logarithmic correction](science/qubit.md) and exact preparation costs.
 
 ## How the batch is prepared
 
-The processor first prepares copies of the prefix state. For each conjugated run it encodes the source and target batches in symmetric occupation bases, calls the ordinary run's adjoint on a label register and amplifies a known transfer amplitude. It measures the success flag when the budget is short. On failure it returns a default state. The [construction and cost proof](science/attainment.md) charge the preparation and every query, including failed branches.
+For general words the [batch construction](science/attainment.md) first prepares copies of the prefix state. For each conjugated run it encodes the source and target batches in symmetric occupation bases, calls the ordinary run's adjoint on a label register and amplifies a known transfer amplitude. It measures the success flag when the budget is short. On failure it returns a default state. The cost proof charges the preparation and every query, including failed branches.
 
 For $`1\le k\le D`$ the construction is exact above a sufficiently large word-dependent multiple of $`(kD^{a-1})^{1/a}`$. For $`k\ge D`$ the [reference transport algorithm](science/transport.md) reaches any fixed accuracy with $`O_j(\sqrt{Dk})`$ queries, with the constant also depending on accuracy. These guarantees concern a prescribed input and exact known operations. Elementary gate count, required memory and performance on an unknown external input are separate questions.
 
@@ -52,13 +74,14 @@ Start with the [worked bridge from Harrow’s symmetric subspace](learning/bridg
 
 ## Reproduce the checks
 
-With Python 3.10 or newer, run from the repository root.
+Run the exact checks with Python 3.10 or newer from the repository root. For the full suite, install NumPy and use the second command.
 
 ```sh
 python3 -B verification/run.py
+python3 -B verification/run.py --full
 ```
 
-Only the standard library is needed. The finite calculation uses rational arithmetic and two independent Haar integrals. The other checks test individual steps of the analytical arguments.
+The full run includes the standard-library checks. Two independent Haar integrals certify the finite example. Mixed tensors, explicit circuits and transport simulations test steps in the analytical proofs.
 
 [Tests and expected results](verification/README.md) · [Literature and scope of novelty](references/README.md) · [MIT license](LICENSE)
 

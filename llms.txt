@@ -4,10 +4,18 @@
 
 ## Start here
 
-- [Question and main results](README.md): One-query qutrit example, scaling law and constructive method.
+- [Question and main results](README.md): Sharp threshold, paired output, one-query qutrit example and general word bounds.
 - [Model, theorems and proof guide](science/README.md): Precise quantifiers, uniformity, large batches, interpretation and open questions.
 - [Worked examples](learning/bridge.md): A two-mode phase measurement, joint versus marginal overlap, symmetric powers and one explicit qutrit circuit.
 - [Study sequence](learning/README.md): Eleven background and nineteen narrative milestones with prerequisites.
+
+## Sharp threshold for a conjugated column
+
+- [Theorems and proof map](science/threshold/README.md) give the joint zero-one threshold at 2 sqrt(Dk) for D and k growing at arbitrary relative rates, including both direct and conjugate copies together. The mean and worst-device optima coincide for those targets.
+- [Ordered derivatives](science/threshold/derivatives.md) give the adaptive converse. [Harmonic components](science/threshold/harmonics.md) and [discrete transport](science/threshold/transport.md) give the matching algorithm. Counting controlled reflections about the ray instead changes the leading constant to 1.
+- [Finite chain](science/threshold/chain.md) and [sparse transfer](science/threshold/sparse.md) give the exact sparse exponent and constructive constants for longer words. For the conjugate of U applied after U, the staged constant 3 has no matching converse.
+- [Mass flow](science/threshold/flow.md), [critical profile](science/threshold/profile.md) and [extended converse](science/threshold/window.md) identify the optimal limit at fixed copy count and the growing-copy transition for k=o(D^(2/3)). G(0) has a lower bound of 0.6485748. The ratio Q/sqrt(Dk) approaching 2 alone gives no joint limit.
+- [Word length](science/threshold/words.md) rules out a universal sharp curve indexed only by run count and scaled queries over the entire range k<=D.
 
 ## Finite instances
 
@@ -28,7 +36,7 @@
 
 ## Reproduction and attribution
 
-- [Verification](verification/README.md): Run python3 -B verification/run.py from the root. The finite rational witnesses prove strict gaps. Small combinatorial tests support individual proof steps.
+- [Verification](verification/README.md): Run python3 -B verification/run.py for the exact checks or python3 -B verification/run.py --full with NumPy for the complete suite. The finite rational witnesses prove strict gaps. Small combinatorial tests support individual proof steps.
 - [Comparisons](references/README.md): Which rates follow from prior ingredients, and why random simulation, channel conversion and independent instances have different objectives.
 - [Bibliography](references/references.bib): Structured source records.
 
@@ -36,4 +44,4 @@
 
 Read matrices right to left and sign strings in application order. The minus sign denotes entrywise conjugation. The device offers forward and adjoint calls with optional coherent bypass. The target is a prescribed column. No postselection or independence of outputs is assumed.
 
-For a fixed word containing a minus, count its sign runs and add one if the last applied letter is conjugated. Up to dimension D, the comparison is on the kth root of the optimum mean joint squared fidelity. Exponentiating costs constants to the power k. Do not infer the exact critical curve or a uniform constant factor for the raw score at growing k. The all-direct and high-copy regimes have separate statements. No gate-level complexity, memory optimality, unknown-input channel implementation or publication priority follows.
+For a fixed word containing a minus, count its sign runs and add one if the last applied letter is conjugated. Up to dimension D, the comparison is on the kth root of the optimum mean joint squared fidelity. Exponentiating costs constants to the power k. Use the sharper column theorems only in their stated regimes. The root comparison alone gives no critical curve or uniform constant factor for the joint score at growing k. The all-direct and high-copy regimes have separate statements. No gate-level complexity, memory optimality, unknown-input channel implementation or publication priority follows.
