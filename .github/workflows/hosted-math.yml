@@ -1,0 +1,140 @@
+name: Hosted mathematics (validation only)
+
+on:
+  pull_request:
+    paths:
+      - 'verification/hosted_math/capture_hosted_math.cjs'
+      - 'verification/hosted_math/check_rendered_math.py'
+      - '.github/workflows/hosted-math.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosted-math-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    if: >-
+      github.repository == 'GoGoKo699/Quantum-Conjugation-Hierarchy' &&
+      !github.event.repository.private &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.base_ref == github.event.repository.default_branch &&
+      startsWith(github.head_ref, 'merlin/validation-') &&
+      github.event.pull_request.changed_files == 3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CAPTURE_REVISION: 'e44ad238d0c307fd6940207e0579606e56519f44'
+      PROOF_PAGE: 'science/threshold/window.md'
+    steps:
+      - name: Check out validation helper source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: validation
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/hosted_math/capture_hosted_math.cjs
+            /verification/hosted_math/check_rendered_math.py
+          persist-credentials: false
+      - name: Check out exact scientific source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CAPTURE_REVISION }}
+          path: checked-source
+          persist-credentials: false
+      - name: Verify both checkouts and both helper digests
+        run: |
+          test "$(git -C checked-source rev-parse HEAD)" = "$CAPTURE_REVISION"
+          test "$(git -C validation rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          sha256sum --check --strict <<'DIGESTS'
+          9c9a00cab439b627199892efee6b2c7fa405b6ef9024ece494d6da0052967484  validation/verification/hosted_math/capture_hosted_math.cjs
+          edbc2d72af94e96b78166d74b66fcea150134f2f3ebaaea121e9057768e1dbfe  validation/verification/hosted_math/check_rendered_math.py
+          DIGESTS
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install pinned capture runtime on stock runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
+          node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
+      - name: Compare all pages at both widths, starting with README and proof
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          capture() {
+            node validation/verification/hosted_math/capture_hosted_math.cjs --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --proof-page "$PROOF_PAGE" "$@"
+          }
+          node validation/verification/hosted_math/capture_hosted_math.cjs --source-only --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" --revision "$CAPTURE_REVISION" --output "$RUNNER_TEMP/hosted-source"
+          capture --output "$RUNNER_TEMP/hosted-math-first" || {
+            status=$?
+            report="$RUNNER_TEMP/hosted-math-first/hosted-report.json"
+            if test "$status" = 1 && python3 -c 'import json,sys; sys.exit(json.load(open(sys.argv[1])).get("retryable_gateway") is not True)' "$report"; then
+              capture --output "$RUNNER_TEMP/hosted-math" --resume-from "$RUNNER_TEMP/hosted-math-first"
+            else
+              exit "$status"
+            fi
+          }
+      - name: Capture unobstructed page openings at both widths
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          node - <<'NODE'
+          #!/usr/bin/env node
+          'use strict';
+          // Supplemental viewport screenshots; the canonical full-page/math collector is unchanged.
+          const fs=require('fs');
+          const path=require('path');
+          const {chromium}=require('playwright');
+          (async()=>{
+           const root=['hosted-math','hosted-math-first'].map(p=>path.join(process.env.RUNNER_TEMP,p)).find(p=>fs.existsSync(path.join(p,'hosted-report.json')));
+           if(!root)throw new Error('Usage: node capture_openings.cjs CAPTURE_DIRECTORY');
+           const report=JSON.parse(fs.readFileSync(path.join(root,'hosted-report.json'),'utf8'));
+           if(report.status!=='pass')throw new Error('A passing canonical capture is required first');
+           const pages=report.required_pages;
+           const browser=await chromium.launch({headless:true});const observations=[];
+           try{
+            for(const width of [1440,760]){
+             const context=await browser.newContext({viewport:{width,height:1000}});
+             for(const source of pages){
+              const boundary=report.boundaries.find(x=>x.path===source);
+              if(!boundary||boundary.url!=="https://github.com/"+process.env.GITHUB_REPOSITORY+"/blob/"+process.env.CAPTURE_REVISION+"/"+source)throw new Error('Missing source boundary: '+source);
+              const page=await context.newPage();
+              const response=await page.goto(boundary.url,{waitUntil:'domcontentloaded',timeout:60000});
+              if(response.status()!==200||page.url()!==boundary.url)throw new Error('Pinned-page navigation failed');
+              await page.locator('article.markdown-body').waitFor({state:'visible'});
+              await page.waitForFunction(expected=>{
+               const hosts=[...document.querySelectorAll('article.markdown-body math-renderer')];
+               return hosts.length===expected&&hosts.every(h=>h.querySelector('math'));
+              },boundary.source_expressions,{timeout:30000});
+              // A newly opened page has no lazy-load scroll cycle or stale sticky-toolbar state.
+              const geometry=await page.locator('article.markdown-body h1').first().evaluate(h=>{
+               const b=h.getBoundingClientRect();return {text:h.textContent,x:b.x,y:b.y,width:b.width,height:b.height,scroll_y:window.scrollY,overflow:[...h.closest('article').querySelectorAll('math-renderer,table,p,pre')].filter(x=>x.clientWidth&&x.scrollWidth>x.clientWidth+2).map(x=>[x.tagName,x.clientWidth,x.scrollWidth,x.textContent.slice(0,48)])};
+              });
+              const name='opening-'+String(report.required_pages.indexOf(source)+1).padStart(4,'0')+'-'+width+'.png';
+              await page.screenshot({path:path.join(root,name),fullPage:false});
+              observations.push({path:source,width,revision:report.revision,source_sha256:boundary.source_sha256,url:boundary.url,observed_at:new Date().toISOString(),geometry,screenshot:name});
+              await page.evaluate(()=>window.scrollTo(0,480));
+              await page.waitForTimeout(300);
+              await page.screenshot({path:path.join(root,'overlap-'+name)});
+              await page.close();
+             }
+             await context.close();
+            }
+           }finally{await browser.close();}
+           fs.writeFileSync(path.join(root,'openings-report.json'),JSON.stringify({kind:'hosted_openings',repository:report.repository,revision:report.revision,tree:report.tree,observations,limits:'Supplemental actual viewport captures for visual title inspection; not a substitute for the canonical mathematics report.'},null,2)+'\n');
+           console.log(JSON.stringify({opening_captures:observations.length,revision:report.revision}));
+          })().catch(e=>{console.error(e.stack||String(e));process.exit(1);});
+          NODE
+      - name: Retain actual captures and comparison reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hosted-math-${{ env.CAPTURE_REVISION }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hosted-math
+            ${{ runner.temp }}/hosted-math-first
+            ${{ runner.temp }}/hosted-source
+          if-no-files-found: error
+          retention-days: 14
