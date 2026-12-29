@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      CAPTURE_REVISION: '055809a55f516cd347c27b97411efac92ad41e2a'
+      CAPTURE_REVISION: 'b3ee4f316077df2548ab0858313da4a028c1a604'
       PROOF_PAGE: 'science/threshold/memory.md'
     steps:
       - name: Check out validation helper source
