@@ -7,9 +7,10 @@ We first translate the chain of [Part IV](chain.md) into a flow of probabilities
 For levels $`0`$ through $`k`$ consider nonnegative absolutely continuous masses $`p_h`$ summing to one and currents $`J_h`$ from $`h`$ to $`h+1`$. Adopt
 
 ```math
-\dot p_h=J_{h-1}-J_h,\quad J_{-1}=J_k=0,\quad
-|J_h|\le 2\sqrt{h+1}\sqrt{R_h L_{h+1}},
-\quad R_h,L_h\ge0,\quad R_h+L_h\le p_h. \qquad\text{(1)}
+\begin{aligned}
+\dot p_h &= J_{h-1}-J_h, & J_{-1}&=J_k=0,\\
+|J_h| &\le 2\sqrt{h+1}\sqrt{R_h L_{h+1}}, & R_h+L_h &\le p_h,\quad R_h,L_h\ge0 .
+\end{aligned}\qquad\text{(1)}
 ```
 
 Here $`R_h,L_h`$ are measurable allocations of mass. These are second-order cone constraints and allow signed currents.

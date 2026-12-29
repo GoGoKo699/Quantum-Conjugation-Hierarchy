@@ -16,10 +16,8 @@ Let $`x=e_D`$ after a real permutation, $`G=\mathrm U(D)`$, $`K=\mathrm U(D-1)`$
 
 ```math
 V_\lambda|_K=\bigoplus_{\lambda\succ\mu}V_\mu,\qquad
-\lambda\succ\mu\iff\lambda_j\ge\mu_j\ge\lambda_{j+1}\quad(1\le j\lt D),
+\lambda\succ\mu\Leftrightarrow\lambda_j\ge\mu_j\ge\lambda_{j+1}\quad(1\le j\lt D),
 ```
-
-
 
 ```math
 V_\nu\otimes V=\bigoplus_i V_{\nu+e_i},\qquad
