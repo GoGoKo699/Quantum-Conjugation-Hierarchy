@@ -17,7 +17,7 @@ The two vectors $`U\bar Ux`$ and $`\bar U Ux`$ are complex conjugates for a real
 | What happens as the batch approaches the dimension? | [Exponential converse](exponential.md) |
 | What changes for very many copies? | [Reference transport](transport.md) → [large-batch estimates](many.md) → [exceptional qubit scaling](qubit.md) |
 
-**Notation.** A bare minus sign in a word means entrywise conjugation. The dagger denotes an adjoint query. Write $`P_z=|z\rangle\langle z|`$ for a unit vector, and $`d_m=\binom{D+m-1}{m}`$ for the dimension of the symmetric $`m`$-particle space. The expression $`F^\star`$ suppresses the choice of word. Equation numbers are local to their pages.
+**Notation.** A bare minus sign in a word means entrywise conjugation. The dagger denotes an adjoint query. Write $`P_z=|z\rangle\langle z|`$ for a unit vector, and $`d_m=\binom{D+m-1}{m}`$ for the dimension of the symmetric $`m`$-particle space. The expression $`F^\star`$ suppresses the choice of word. Equation numbers are local to each page, except that the three pages of Theorem 6 share one sequence.
 
 ## 1. Up to the dimension
 

@@ -127,7 +127,7 @@ Let $`B`$ be a positive contraction of rank at most $`M`$ whose overlap with $`\
 \le M^{\lambda\epsilon} K_0^d V^{1-\epsilon}.
 ```
 
-Using the embedding from (2), in (14) take $`B=JPJ^\dagger`$ in the local coordinates. By (2), $`\delta'=\delta/2`$ works for all sufficiently large $`D`$. An explicit finite bound makes the order of limits clear. Set $`L=\log(1/\delta')`$ and use $`\log p/(p-1)\ge1/p=1-\lambda\epsilon`$ in (20). Taking logarithms gives
+Let $`J`$ denote the embedding from (2). In (14) take $`B=JPJ^\dagger`$ in the local coordinates. By (2), $`\delta'=\delta/2`$ works for all sufficiently large $`D`$. An explicit finite bound makes the order of limits clear. Set $`L=\log(1/\delta')`$ and use $`\log p/(p-1)\ge1/p=1-\lambda\epsilon`$ in (20). Taking logarithms gives
 
 ```math
 \begin{aligned}

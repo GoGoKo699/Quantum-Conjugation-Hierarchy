@@ -117,11 +117,11 @@ Let $`a_y(z,\ell)`$ and $`b_y(z,\ell)`$ denote the input and output probabilitie
 \qquad\text{(U6)}
 ```
 
-On a fixed segment these kernels are smooth functions of $`z,\ell`$ by (U2) and interpolation, continued to real parameters in the neighborhood above. The characteristic-polynomial identity of (U2) extends off the integer grid. The tridiagonal determinant recurrence uses only squares of the off-diagonals, so before normalization the identity is polynomial in $`P,z`$. It holds for all sufficiently large integer pairs and hence identically. In the real neighborhood the entries are smooth and the spectrum remains simple. Thus the projector identities and (U6) continue to hold under the differentiations below. For $`j+k\le 2`$ their estimates are
+On a fixed segment these kernels are smooth functions of $`z,\ell`$ by (U2) and interpolation, continued to real parameters in the neighborhood above. The characteristic-polynomial identity of (U2) extends off the integer grid. The tridiagonal determinant recurrence uses only squares of the off-diagonals, so before normalization the identity is polynomial in $`P,z`$. It holds for all sufficiently large integer pairs and hence identically. In the real neighborhood the entries are smooth and the spectrum remains simple. Thus the projector identities and (U6) continue to hold under the differentiations below. Write $`D_{j,k}`$ for differentiation $`j`$ times in $`z`$ and $`k`$ times in $`\ell`$. For $`j+k\le 2`$ we have
 
 ```math
-\left|\partial_z^j\partial_\ell^k(a_y-\alpha_y^2)\right|+
- \left|\partial_z^j\partial_\ell^k(b_y-\alpha_y^2)\right|
+\left|D_{j,k}(a_y-\alpha_y^2)\right|+
+ \left|D_{j,k}(b_y-\alpha_y^2)\right|
  \le C\varepsilon n^{-j}L^{-k}.
 \qquad\text{(U7)}
 ```
