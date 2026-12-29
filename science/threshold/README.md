@@ -106,6 +106,23 @@ F_{\mathrm{cl}}^\star\to \exp(-1/C^2)\quad(0\lt C\lt \infty).
 
 The limits at zero and infinity are zero and one. The [proof](classical.md) bounds the concentration of every posterior and gives a matching measurement. At fixed joint fidelity $`\alpha\in(0,1)`$ the leading cost is $`D\sqrt{k}/\sqrt{\log(1/\alpha)}`$. Theorem 1 already yields the comparison with quantum processing, independently of Theorem 4.
 
+## Theorem 6. Surviving quantum memory
+
+Keep $`k=m+n`$. Let $`D\to\infty`$, $`k/D\to\infty`$, $`m/k\to a`$, $`b=1-a`$ and $`Q/\sqrt{Dk}\to C`$ finite. After the last query only a classical record and $`q`$ qubits remain. There is no other correlated system across this interruption. For $`C\gt 2\sqrt{\max(a,b)}`$, define
+
+```math
+x=\sqrt{C^2/4-a},\qquad y=\sqrt{C^2/4-b},\qquad
+g(z)=(1+z)\log_2(1+z)-z\log_2 z
+```
+
+with $`g(0)=0`$. The [minimum number of surviving qubits](memory.md) for any fixed joint fidelity in $`(0,1)`$ is $`D R(a,C)+o(D)`$, where
+
+```math
+R(a,C)=g\left(\frac{C/2-x}{x+y}\right)+g\left(\frac{C/2-y}{x+y}\right).
+```
+
+The optimal score tends to zero if $`\limsup q/D\lt R(a,C)`$ and to one if $`\liminf q/D\gt R(a,C)`$. The limits at the [minimum query budget](memory.md#the-query-boundary) need separate care. For a balanced split at $`C=\sqrt 2`$, every $`q=O(D)`$ gives vanishing fidelity. Theorem 5 describes a larger query scale.
+
 ## What this settles about the hierarchy
 
 In application order let $`a`$ be the number of maximal runs of like signs, plus one if the final applied letter is conjugated. Write $`G_a=(kD^{a-1})^{1/a}`$. For $`k\to\infty`$, $`k=o(D)`$ and any fixed $`c\gt 2`$, compare the mixed targets at $`Q\sim c\sqrt{Dk}`$.
@@ -130,7 +147,8 @@ There cannot be a single exact curve indexed just by $`a`$ and $`Q/G_a`$ on the 
 | Why does run count alone fail for sharp thresholds? | [VIII. Word length](words.md) compares the spectral cutoff of the processor with the energy of the target. |
 | How can two unequal batches share calls? | [Dense and sparse bounds](unequal.md), [converse at the dimension scale](potential.md) and [unequal construction](unbalanced.md) prove Theorem 4. [Finitely many conjugates](fixed.md) require a separate clock and construction. |
 | How much does a classical record cost? | [Posterior bounds and a matching measurement](classical.md) prove Theorem 5 using [Part II](harmonics.md) and [Part III](transport.md). |
+| How many qubits must survive? | [Compression using spare copies](memory.md), [energy of a successful branch](memory-converse.md) and [the volume a decoder can cover](memory-volume.md) prove Theorem 6. |
 
-Equation numbers are local to each part. The leading threshold and the sparse exponent do not depend on the critical-window proof. The first time $`G`$ reaches one, a closed form for $`G(0)`$, the profile for dense batches and optimality of the mixed-order constant 3 remain open.
+Equation numbers are local to each part. The three pages of Theorem 6 share one sequence. The leading threshold and the sparse exponent do not depend on the critical-window proof. The first time $`G`$ reaches one, a closed form for $`G(0)`$, the profile for dense batches and optimality of the mixed-order constant 3 remain open.
 
 [General word bounds](../README.md) · [Related work](../../references/README.md) · [Reproduce the checks](../../verification/README.md) · [Repository](../../README.md)

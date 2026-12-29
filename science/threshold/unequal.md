@@ -91,7 +91,8 @@ They commute and $`A'-A=DX-S`$ by the matrix-unit commutators. In particular $`\
 
 ```math
 \big\|P_{m,0}\mathbf 1_{\{A'\lt \eta m(D-1)\}}\big\|^2
-\le \frac{m+\sqrt{m(\eta m(D-1)+DQ)}}{(1-\eta)m(D-1)}. \tag{1.1}
+\le \frac{m+\sqrt{m(\eta m(D-1)+DQ)}}{(1-\eta)m(D-1)}.
+\qquad\text{(1.1)}
 ```
 
 The operator norm here has domain restricted to degree at most $`Q`$. This step conjugates a general low-spectrum function. It requires no physical channel for conjugating a processor.
@@ -105,7 +106,8 @@ For $`M=\max(m,n)`$ with $`M/D\to\infty`$, take the marginal containing $`M`$ ou
 Suppose $`1\le m=o(D)`$ and $`Q=O(m)`$. For each fixed $`0\lt \epsilon\lt 1`$,
 
 ```math
-\big\|P_{m,0}\mathbf 1_{\{X\lt (1-\epsilon)m\}}\Psi\big\|=o(1). \tag{1.2}
+\big\|P_{m,0}\mathbf 1_{\{X\lt (1-\epsilon)m\}}\Psi\big\|=o(1).
+\qquad\text{(1.2)}
 ```
 
 Indeed Part I, (2), at derivative order one gives $`\langle\Psi,A\Psi\rangle\le e^2Q^2/4`$ (also valid at $`Q=0`$). Thus the component on $`A\gt \epsilon mD/4`$ has vanishing norm. On its complement with $`X\lt (1-\epsilon)m`$ one has
@@ -123,7 +125,8 @@ In particular for $`n=0`$ the direct threshold is $`m`$ in this range, attained 
 Let $`n\to\infty`$, $`m,n=o(D)`$. We prove vanishing joint score whenever
 
 ```math
-\limsup \frac{Q}{\sqrt{m^2+4Dn}}\lt 1. \tag{1.3}
+\limsup \frac{Q}{\sqrt{m^2+4Dn}}\lt 1.
+\qquad\text{(1.3)}
 ```
 
 Pass to subsequences on which $`m/\sqrt{Dn}`$ converges in $`[0,\infty]`$. At zero this follows from Part I, and at infinity from (1.2). In the remaining case $`m/\sqrt{Dn}\to c\in(0,\infty)`$ and $`Q=O(m)=o(D)`$.
@@ -146,7 +149,8 @@ For $`r\ge0`$ use the diagonal weight $`\mathcal W=\exp(rY+W(h))`$. We claim
 ```math
 \|\mathcal W\Psi\|\le
 \exp\left[Q\mathrm{arsinh}
-\sqrt{\sinh^2 r+\beta^2 n/\Delta}\right]. \tag{1.4}
+\sqrt{\sinh^2 r+\beta^2 n/\Delta}\right].
+\qquad\text{(1.4)}
 ```
 
 To check this, take a forward block in Part IV, Sections 2 and 3, with source signature $`\nu`$ and total right type $`\mu`$. All output columns have $`Y_{\mathrm{out}}=s(\nu)+1+2n_-(\mu)`$. In a two-level block the upper input rows have right type $`\mu`$ or $`\mu-e_j`$ with $`\mu_j\gt 0`$, hence $`Y_{\mathrm{in}}=Y_{\mathrm{out}}-1`$. Lower input rows have type $`\mu-e_j`$ with $`\mu_j\le0`$, hence $`Y_{\mathrm{in}}=Y_{\mathrm{out}}+1`$. Therefore the changes of bases within each level used in the cosine–sine decomposition preserve the weights. A one-dimensional block without the $`x`$ row preserves the level and changes $`Y`$ by $`\pm1`$.
@@ -178,10 +182,13 @@ On the target side, Part IV, Section 4, bounds the operator norm of $`P_{0,n}`$ 
 Indeed (6) there applies to any unit vector on this subspace, since the normalized contraction with the target has degree at most $`Q+n`$. The probability vanishes already by Markov's inequality. Split the final state first at $`X=(1-\epsilon)m`$ and then, on the upper part, at $`h=(1-\epsilon)n`$. These projections commute. The first low part contributes $`o(1)`$ to the joint test norm by (1.2), and the second by the preceding bound. On the remaining part both $`Y\ge(1-\epsilon)m`$ and $`h\ge(1-\epsilon)n`$. Hence
 
 ```math
+\begin{aligned}
 \|P_{m,n}\Psi\|
-\le o(1)+\exp\left[
-Q\mathrm{arsinh}\,\sqrt{\sinh^2r+\beta^2n/\Delta}
--r(1-\epsilon)m-(1-\epsilon)W(n)\right]. \tag{1.5}
+&\le o(1)+\exp\bigl[
+Q\mathrm{arsinh}\,\sqrt{\sinh^2r+\beta^2n/\Delta}\\
+&\qquad-r(1-\epsilon)m-(1-\epsilon)W(n)\bigr].
+\end{aligned}
+\qquad\text{(1.5)}
 ```
 
 We used the decreasing increments of $`W`$. Choose $`r=a\beta\sqrt{n/D}`$ with $`a\ge0`$ fixed. Put $`C_0=\limsup Q/\sqrt{Dn}`$. After division by $`n`$ the exponent has limsup at most

@@ -9,8 +9,9 @@ import sys
 
 
 EXACT = ("finite", "weingarten", "batch", "gaussian", "transfer", "zero",
-         "threshold", "branching", "sharing")
-NUMERICAL = ("flow", "harmonics", "derivatives", "window", "unbalanced", "records")
+         "threshold", "branching", "sharing", "memory")
+NUMERICAL = ("flow", "harmonics", "derivatives", "window", "unbalanced", "records",
+             "memory_operators")
 
 
 def main():

@@ -29,6 +29,7 @@ The [runner](run.py) starts each check in a separate process, limits BLAS thread
 | [threshold.py](threshold.py) | 205 Jacobi distributions, 48 radial spectra, 1,512 reflection transfers and $`G(0)\gt 0.6485748`$ | Does the paired construction have the predicted mass, and what is certified at the center? |
 | [branching.py](branching.py) | 104,328 branching blocks, 33,944 signs tested in spectral coordinates | Are both query directions, missing rows and the critical cancellation consistent? |
 | [sharing.py](sharing.py) | 23,006 append transitions, 5,515 minima, 17 budgets, 60 Jacobi truncations | Do the signed append laws, auxiliary counts, optimal split and moment cutoff hold exactly? |
+| [memory.py](memory.py) | 1 crossing bracket, 3 rate intervals at $`C=2.10`$, 2 opposite rate orderings and 2 one-qubit coefficients | Which splits fit the same memory budget? |
 
 ### Additional checks in the full run
 
@@ -40,6 +41,7 @@ The [runner](run.py) starts each check in a separate process, limits BLAS thread
 | [window.py](window.py) | 176 direct and 168 dual blocks, with 88 tests of the column identity | Do tensor coordinates give the same progress increments and signs as the proof? |
 | [unbalanced.py](unbalanced.py) | 24 gradient tests, 6 traceless-tensor circuits, 2 packet translations and a two-level counterexample | Do the regularized bound and unequal forward and adjoint blocks survive independent coordinate tests? |
 | [records.py](records.py) | 24 cap tests, 45 purity tests and 12 packet moments | Does the posterior bound include entangled decoders and does the measurement retain the last recurrence edge? |
+| [memory_operators.py](memory_operators.py) | 144 localized energy tests, 108 negative controls, 64 block comparisons, 28 occupation tests and 765 Gaussian tests | Do the mixed derivative, phase cost and volume estimates agree with finite calculations? |
 
 ## Read the one-query certificates
 
@@ -97,6 +99,20 @@ In dimension 21, the exact test enumerates both one-box rules through signature 
 **Unequal circuit.** In [six small tests](unbalanced.py), project onto the kernel of tensor contraction and build the generators before taking the tridiagonal compression. Apply actual adjoints to the encoded vector, expand the occupation register, then apply the forward calls. Require agreement with the [two basis changes](../science/threshold/unbalanced.md) to $`10^{-10}`$. For the [one-conjugate exception](../science/threshold/fixed.md), $`D=10^8`$, $`m=10^4`$ and $`Q=22049`$ give a computed joint lower bound above 0.99989. A separate 140-digit calculation compares adjacent packet amplitudes at $`n=4096`$, with $`D/n=1`$ and $`10^{80}`$. The one-step norm error times $`w^2/\varepsilon`$ lies in $`(0.98,0.99)`$ and $`(0.024,0.026)`$ respectively. These intervals are numerical regression checks. The many-block error estimate in Section 4.4 requires the analytic proof.
 
 **Classical record.** The dimension-$`N`$ Jacobi matrix must recover every Haar moment through degree $`2N-1`$ and strictly miss the next one. The [numerical checks](records.py) compare two quadrature orders on a tilted density, form output projectors explicitly for complex rays, and compare the purity with a pairwise distance calculation. They also check the top eigenvector inequality for intersections of caps. The [sine packet](../science/threshold/classical.md) is tested by repeated multiplication, including the edge to the first unoccupied level. At $`D=k=1024`$ and last occupied level $`D\sqrt{k}/2`$ the moment is about 0.377071. This tests the measurement given a prepared packet. It does not identify the exact query budget for preparing it in finite dimension. Finite errors need not be monotone.
+
+## Quantum memory after the last query
+
+**Rates.** For the [memory law](../science/threshold/memory.md), integer square roots enclose the two radicals. Scaling each logarithm argument into $`1\le x\le2`$ gives $`0\le (x-1)/(x+1)\le1/3`$. The first 20 terms of the inverse hyperbolic tangent series and a geometric tail bound enclose the logarithm. Rational arithmetic then certifies opposite signs for the balanced rate minus the pure rate at 2.0945016355 and 2.0945016356. The proof establishes uniqueness. At $`C=2.10`$ the same calculation places the pure and balanced rates below 1.44 and the 90/10 rate above it.
+
+**Energy.** The [converse](../science/threshold/memory-converse.md) uses the exact localized identity (10). On $`\mathrm U(2)`$ write $`v_0=\sqrt{x}e^{i\phi}`$ with $`x`$ uniform. For angular frequency $`\ell`$ the horizontal operator acts on radial amplitudes as
+
+```math
+\frac1k\left[-4\frac{d}{dx}x(1-x)\frac{d}{dx}+\ell^2\frac{1-x}{x}\right].
+```
+
+Weighted QR at Gauss–Legendre nodes builds the first five radial modes. The output line superposes matching transverse occupations in both groups. The test computes the mixed replacement from the occupations, maximizes the weighted score on the five modes and checks (10) and the signed commutator (12). Omitting the mixed replacement changes the normalized identity by more than $`10^{-6}`$ in all 108 mixed cases.
+
+**Volume.** The [volume argument](../science/threshold/memory-volume.md) starts with the positive block inequality (16). Tests include noncommuting matrices and equality with a common second factor. For (20) the test integrates (19) to obtain the entropy and its derivative with respect to $`\log s`$. It compares the bound with the Gaussian norm ratio computed from the two thermal spectra. These samples test the constants. The optimization over all positive inputs requires the proof.
 
 ## What still depends on the proofs
 

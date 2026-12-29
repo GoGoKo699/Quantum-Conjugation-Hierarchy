@@ -37,7 +37,7 @@ This vanishes at the trivial label. We prove for fixed $`\eta\gt 0`$, uniformly 
 
 ```math
 \left\|\mathbf 1_{\{W_\theta\gt Q/D+\eta\}}\Psi\right\|_2=o(1).
-\tag{2.1}
+\qquad\text{(2.1)}
 ```
 
 The norm is the vector-valued Haar norm. A bound on the mean alone would be insufficient.
@@ -139,7 +139,7 @@ Take any sequence of coefficient labels $`(\lambda,\mu)`$ of degree at most $`C 
 ```math
 \sigma_0((-1,0))=0,\qquad
 \sigma_0((-\infty,-1])\ge (-X_0)_+ .
-\tag{3.1}
+\qquad\text{(3.1)}
 ```
 
 Indeed $`t_j\ge u_j+h`$ and $`u_j\ge t_{j+1}`$. Introduce the measure
@@ -217,7 +217,7 @@ Throughout, $`F_D`$ is uniformly bounded on the circle by its Schur formula. Eac
 ```math
 F_{\mathrm{end}}(z)-F_{\mathrm{start}}(z)
 =-mh+nh\frac{z}{z+1}+o_{\mathbb P}(1)
-\tag{3.2}
+\qquad\text{(3.2)}
 ```
 
 in that norm, with a uniform error in probability. In particular, except on an event of probability $`o(1)`$, the circle norm of the error is at most $`h^{1/4}`$ by the mean square estimate.
@@ -233,7 +233,7 @@ Here the coefficient of each negative power is a moment, up to sign, of a measur
 ```math
 \sigma_1((-\infty,-1])\ge c+(-X_0)_+
 =\max\{c,a-X_1\}.
-\tag{3.3}
+\qquad\text{(3.3)}
 ```
 
 ### 3.3. Combining the witnesses

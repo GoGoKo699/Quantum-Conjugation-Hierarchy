@@ -9,9 +9,11 @@ When $`D\to\infty`$ and $`n\to\infty`$, any fixed positive relative margin above
 The essential case is
 
 ```math
- n\to\infty,\quad n=O(D),\quad L=\sqrt{Dn},\quad
- \varepsilon=\sqrt{n/D},\quad \lambda=(m-n)/L\to\lambda_*\in(0,\infty).
- \tag{U1}
+\begin{aligned}
+&n\to\infty,\quad n=O(D),\quad L=\sqrt{Dn},\\
+& \varepsilon=\sqrt{n/D},\quad \lambda=(m-n)/L\to\lambda_*\in(0,\infty).
+\end{aligned}
+\qquad\text{(U1)}
 ```
 
 We show that $`(\sqrt{4+\lambda_*^2}+o(1))L`$ calls suffice there, before optimizing any auxiliary outputs. In particular $`\varepsilon`$ may vanish arbitrarily rapidly compared with $`1/n`$. The argument uses the harmonic construction in [Part II](harmonics.md), Sections 1–2, and the ordinary branching and tensor rules of [Part IV](chain.md), Sections 1–3.
@@ -52,7 +54,7 @@ by subtracting the two individual quadratic Casimirs from the total Casimir and 
  (T_a)_{h+1,h}&=(T_a)_{h,h+1}\\
  &=\sqrt{(a-h)(h+1)(z-h)(P+D-1+h)} .
 \end{aligned}
-\tag{U2}
+\qquad\text{(U2)}
 ```
 
 For the diagonal, $`d\pi_\nu(E_{DD})`$ has weight $`P-z+h`$ on $`\beta_h`$. The complement coupling on the singlet is minus its complement Casimir $`h(h+D-2)`$. For the off-diagonal, first take the one-particle coupling on $`V_\nu\otimes V`$ at total $`K`$-type $`\beta_h`$ for $`h\lt z`$. The only rows are the $`x`$ row from $`\beta_h`$ and the complement row from $`\beta_{h+1}`$ by interlacing. The only columns come from first and last row additions, so the eigenvalues are $`P`$ and $`-z-D+1`$. Its $`x`$ diagonal is $`P-z+h`$. The off-diagonal modulus is therefore $`\sqrt{(z-h)(P+D-1+h)}`$. Pair the input $`\beta_h`$ with the $`h`$ complement spectators in the singlet. After this transition the $`h+1`$ complement particles are totally symmetric, because only $`\mathrm{Sym}^{h+1} V'`$ in $`V'\otimes\mathrm{Sym}^h V'`$ pairs with $`\beta_{h+1}`$. The normalized creation and annihilation factors contribute $`\sqrt{h+1}`$ and $`\sqrt{a-h}`$. The same choices of phases for these singlets give positive entries for both values of $`a`$.
@@ -60,10 +62,10 @@ For the diagonal, $`d\pi_\nu(E_{DD})`$ has weight $`P-z+h`$ on $`\beta_h`$. The 
 Put $`H=D+P+z-1`$, $`u=z/H`$ and $`Y_a=(PaI-T_a)/H`$. Its eigenvalues are $`y+y(a-y)/H`$. Its spectral projectors $`E_{a,y}`$ are given exactly by polynomial interpolation at these distinct numbers. Thus a prepared unit vector $`\alpha`$ in the occupation basis has distribution $`\langle\alpha,E_{a,y}\alpha\rangle`$ in the first basis. For fixed $`a`$, uniformly at $`z\asymp n`$ and $`P=O(L+n)`$, the matrix $`Y_a`$ differs by $`o(\varepsilon)`$ in norm from
 
 ```math
- Y_a^{(0)}=
+Y_a^{(0)}=
  d\Gamma_a\begin{pmatrix}u&-\sqrt{u(1-u)}\\
  -\sqrt{u(1-u)}&1-u\end{pmatrix}.
- \tag{U3}
+\qquad\text{(U3)}
 ```
 
 Here $`d\Gamma_a`$ sums the displayed matrix over $`a`$ two-level particles in their symmetric tensor space, with $`h`$ particles in the second level. Indeed the diagonal discrepancy from (U2) is $`O(1/D)`$ and the off-diagonal discrepancy is $`O(\varepsilon/n)`$ since $`z\asymp n`$. We also have $`\|\sum_y y E_{a,y}-Y_a\|=O(1/D)`$. All these bounds are for fixed block sizes.
@@ -82,8 +84,8 @@ For $`r,s\to\infty`$ with $`s/r`$ bounded, taking $`\alpha_h`$ constant on an in
 For the positive direction choose the occupation amplitudes $`(-1)^h\alpha_h`$ after the adjoints and $`\alpha_h`$ before the forwards. For the negative direction interchange the phases. The required input in each block is obtained by expressing the indicated first occupation vector in its $`y`$ basis. Equation (U3) gives the mean displacements of the two choices,
 
 ```math
- v_\pm=\mathbb E_\pm(y-y')=-cu\ \pm\ 2C_{r,s}\sqrt{u(1-u)}+o(\varepsilon).
- \tag{U4}
+v_\pm=\mathbb E_\pm(y-y')=-cu\ \pm\ 2C_{r,s}\sqrt{u(1-u)}+o(\varepsilon).
+\qquad\text{(U4)}
 ```
 
 A known coherent split between these choices realizes any mean between them. A component with its own split label can be recombined at the output by level-dependent known unitaries. In particular no dephasing or postselection is needed.
@@ -91,8 +93,8 @@ A known coherent split between these choices realizes any mean between them. A c
 Choose $`r,s`$ large and then fixed so that $`c/\sqrt{rs}`$ approximates $`\lambda_*`$ from below and $`C_{r,s}\gt c/\lambda_*`$ strictly. This is possible by first choosing a ratio $`s/r\gt 1`$ for which $`(s-r)/\sqrt{rs}`$ is a little below $`\lambda_*`$, then scaling the integers. Trim fewer than $`c`$ direct copies from $`m`$ if necessary and append them at the end with ordinary forward calls. Use the trimmed $`m`$ in the following formulas and reset $`\lambda=(m-n)/L`$. Its limit $`\lambda_*`$ is unchanged and $`N=(m-n)/c`$ is an integer. The ideal trajectory at block $`i`$ has $`\ell=ci`$ and center $`q=n Z(i/N)`$, with $`Z`$ the nonnegative root of
 
 ```math
- Z(\tau)\bigl(1+\varepsilon\lambda\tau+\varepsilon^2 Z(\tau)\bigr)=\tau^2 .
- \tag{U5}
+Z(\tau)\bigl(1+\varepsilon\lambda\tau+\varepsilon^2 Z(\tau)\bigr)=\tau^2 .
+\qquad\text{(U5)}
 ```
 
 Equivalently $`\sqrt{q(D+\ell+q)}=ci/\lambda`$. Differentiating gives its desired displacement per block,
@@ -111,24 +113,24 @@ Start at $`i_0=\lceil\delta N\rceil`$. Replace the curve between $`i_0`$ and $`N
 Let $`a_y(z,\ell)`$ and $`b_y(z,\ell)`$ denote the input and output probabilities in the $`y`$ and $`y'`$ bases after mixing the two choices at center $`z`$, padding the input by zeros through $`s`$. We use the exact mixing fraction $`(v-v_-)/(v_+-v_-)`$ for the positive choice, with the actual finite-dimensional means $`v_+,v_-`$ before taking the asymptotic expansion in (U4). Thus
 
 ```math
- \sum_y a_y=\sum_y b_y=1,\qquad \sum_y y(a_y-b_y)=v .
- \tag{U6}
+\sum_y a_y=\sum_y b_y=1,\qquad \sum_y y(a_y-b_y)=v .
+\qquad\text{(U6)}
 ```
 
-On a fixed segment these kernels are smooth functions of $`z,\ell`$ by (U2) and interpolation, continued to real parameters in the neighborhood above. The characteristic-polynomial identity of (U2) extends off the integer grid. The tridiagonal determinant recurrence uses only squares of the off-diagonals, so before normalization the identity is polynomial in $`P,z`$. It holds for all sufficiently large integer pairs and hence identically. In the real neighborhood the entries are smooth and the spectrum remains simple. Thus the projector identities and (U6) continue to hold under the differentiations below. For $`j+k\le 2`$ their estimates are
+On a fixed segment these kernels are smooth functions of $`z,\ell`$ by (U2) and interpolation, continued to real parameters in the neighborhood above. The characteristic-polynomial identity of (U2) extends off the integer grid. The tridiagonal determinant recurrence uses only squares of the off-diagonals, so before normalization the identity is polynomial in $`P,z`$. It holds for all sufficiently large integer pairs and hence identically. In the real neighborhood the entries are smooth and the spectrum remains simple. Thus the projector identities and (U6) continue to hold under the differentiations below. Write $`D_{j,k}`$ for differentiation $`j`$ times in $`z`$ and $`k`$ times in $`\ell`$. For $`j+k\le 2`$ we have
 
 ```math
- \left|\partial_z^j\partial_\ell^k(a_y-\alpha_y^2)\right|+
- \left|\partial_z^j\partial_\ell^k(b_y-\alpha_y^2)\right|
+\left|D_{j,k}(a_y-\alpha_y^2)\right|+
+ \left|D_{j,k}(b_y-\alpha_y^2)\right|
  \le C\varepsilon n^{-j}L^{-k}.
- \tag{U7}
+\qquad\text{(U7)}
 ```
 
 Indeed in the scaled variables $`z/n,\ell/L`$, $`Y_a`$ differs from $`\mathrm{diag}(h)`$ by $`O(\varepsilon)`$ with two bounded derivatives of the same order. The factors $`z-h`$ in (U2) are bounded below by a fixed multiple of $`n`$ and the other large factors by fixed multiples of $`D`$. The eigenvalue gaps stay bounded below, so the same differentiable estimate holds for the projectors relative to the coordinate projectors. Both $`v_\pm/\varepsilon`$ have bounded derivatives and their difference is bounded away from zero. Thus the mixing fraction has bounded scaled derivatives. Both choices give probabilities within $`O(\varepsilon)`$ of the same $`\alpha_y^2`$, proving (U7). We also have
 
 ```math
- |\sqrt{a_y}-\alpha_y|+|\sqrt{b_y}-\alpha_y|\le C\varepsilon .
- \tag{U8}
+|\sqrt{a_y}-\alpha_y|+|\sqrt{b_y}-\alpha_y|\le C\varepsilon .
+\qquad\text{(U8)}
 ```
 
 For each unmixed choice this follows by comparing the norms of the projected vectors, even when $`\alpha_y=0`$. Taking the norm over the two split labels gives the mixed estimate.
@@ -151,9 +153,9 @@ Starting with amplitude $`\sqrt{A(q)}`$, split into the individual centers and c
 Within a segment the next required packet $`A_{\mathrm{next}}`$ uses $`\xi+v,\ell+c`$. We claim
 
 ```math
- \left\|\sqrt B-\sqrt{A_{\mathrm{next}}}\right\|_2
+\left\|\sqrt B-\sqrt{A_{\mathrm{next}}}\right\|_2
  \le C\varepsilon/w^2 .
- \tag{U9}
+\qquad\text{(U9)}
 ```
 
 Write $`T=T_\xi`$ and $`d=w-|q-\xi|`$. First take $`d`$ larger than a fixed constant exceeding $`2(s+|v|+2)`$. For all bounded shifts used below, $`T`$ is comparable to $`w^{-1}(d/w)^8`$ and $`|T^{(j)}|\le C T(q)/d^j`$ for $`j=1,2`$. The difference of masses is the sum of the following three expressions with $`z=q+y`$ in each summand,

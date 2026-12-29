@@ -36,7 +36,21 @@ At a budget of $`Q\sim2D`$ calls, how many outputs can pass one joint test at fi
 
 For $`Q/D\to t\gt 0`$ fixed, the best total exceeds the call count by a positive multiple of $`D`$ precisely for $`t\gt 1`$. Above that crossover the optimum has $`D+o(D)`$ more direct outputs than conjugates. Direct copies alone first achieve a gain proportional to $`D`$ for $`t\gt 2`$. [Smaller gains](references/README.md#direct-and-conjugate-outputs-from-samples) are possible below both thresholds.
 
-**What if only a classical record survives the queries?** Now let $`k`$ count all requested outputs. For $`D,k\to\infty`$ and $`Q/(D\sqrt{k})\to C\gt 0`$ finite, the [optimal joint fidelity](science/threshold/classical.md) tends to $`\exp(-1/C^2)`$ for every split. In this limit even an entangled decoder cannot improve on estimating one ray and preparing the requested product. With quantum information retained, $`(2+o(1))\sqrt{Dk}`$ calls suffice at fixed fidelity for every split.
+## What must survive the last query?
+
+Suppose the device is available today and the outputs are needed tomorrow. Let $`k`$ now count **all** outputs, with $`k/D\to\infty`$ and $`D\to\infty`$. Keep an unlimited classical record and $`q`$ qubits, with no other shared system or later queries. At $`Q\sim C\sqrt{Dk}`$ the [minimum surviving memory](science/threshold/memory.md) depends on the split even when the total stays fixed.
+
+At $`C=2.1`$, keep $`q/D\to1.44`$. Only two of these three requests can pass the joint test with probability tending to one.
+
+| Direct / conjugate | Required qubits per dimension | Limiting success |
+|---|---:|---:|
+| 100 / 0 | 1.428230 | 1 |
+| 90 / 10 | 1.446152 | 0 |
+| 50 / 50 | 1.434337 | 1 |
+
+The middle request costs more memory than either endpoint. The all-direct and balanced rates [cross exactly once](science/threshold/memory.md#which-split-costs-more) for $`C\gt 2`$, at about $`2.094502`$. The rates are asymptotic. They give the zero and one limits at fixed margins, leaving the score at the memory boundary open.
+
+With **only a classical record**, the [optimal joint fidelity](science/threshold/classical.md) has a different scale. At $`Q\sim cD\sqrt{k}`$ for fixed $`c\gt 0`$ it tends to $`\exp(-1/c^2)`$ for every split, whenever $`D,k`$ both grow. Even an entangled decoder cannot improve this limit.
 
 ## The smallest mixed-order example
 
@@ -80,7 +94,7 @@ The [proof guide](science/README.md) covers all-direct words, [more outputs than
 
 For general words the [batch construction](science/attainment.md) first prepares copies of the prefix state. For each conjugated run it encodes the source and target batches in symmetric occupation bases, calls the ordinary run's adjoint on a label register and amplifies a known transfer amplitude. It measures the success flag when the budget is short. On failure it returns a default state. The cost proof charges the preparation and every query, including failed branches.
 
-For $`1\le k\le D`$ the construction is exact above a sufficiently large word-dependent multiple of $`(kD^{a-1})^{1/a}`$. For $`k\ge D`$ the [reference transport algorithm](science/transport.md) reaches any fixed accuracy with $`O_j(\sqrt{Dk})`$ queries, with the constant also depending on accuracy. These guarantees concern a prescribed input and exact known operations. Elementary gate count, required memory and performance on an unknown external input are separate questions.
+For $`1\le k\le D`$ the construction is exact above a sufficiently large word-dependent multiple of $`(kD^{a-1})^{1/a}`$. For $`k\ge D`$ the [reference transport algorithm](science/transport.md) reaches any fixed accuracy with $`O_j(\sqrt{Dk})`$ queries, with the constant also depending on accuracy. These guarantees concern a prescribed input and exact known operations. Elementary gate count, peak workspace and performance on an unknown external input are separate questions.
 
 ## Learn the project
 
@@ -95,7 +109,7 @@ python3 -B verification/run.py
 python3 -B verification/run.py --full
 ```
 
-The full run includes the standard-library checks. Two independent Haar integrals certify the finite example. Mixed tensors, explicit circuits and transport simulations test steps in the analytical proofs.
+The full run includes the standard-library checks. Two independent Haar integrals certify the finite example. Rational bounds certify the memory comparisons. Explicit circuits, transport simulations and a test that deletes the mixed derivative check individual proof steps.
 
 [Tests and expected results](verification/README.md) · [Literature and scope of novelty](references/README.md) · [MIT license](LICENSE)
 

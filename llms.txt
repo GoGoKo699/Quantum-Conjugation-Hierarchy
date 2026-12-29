@@ -4,7 +4,7 @@
 
 ## Start here
 
-- [Question and main results](README.md): Sharp threshold, paired output, one-query qutrit example and general word bounds.
+- [Question and main results](README.md): Sharp threshold, paired output, quantum memory after the last query, one-query qutrit example and general word bounds.
 - [Model, theorems and proof guide](science/README.md): Precise quantifiers, uniformity, large batches, interpretation and open questions.
 - [Worked examples](learning/bridge.md): A two-mode phase measurement, joint versus marginal overlap, symmetric powers and one explicit qutrit circuit.
 - [Study sequence](learning/README.md): Eleven background and nineteen narrative milestones with prerequisites.
@@ -22,6 +22,9 @@
 - [Sharing queries](science/threshold/unequal.md) gives the sharp leading budget for m direct and n conjugate copies. Its square is the minimum over b>=n of max(m-b,0)^2+4Db in the stated growing regimes. The crossover ratios Q/D=1 for the best total and 2 for direct copies refer to gains proportional to D. At Q~2D the best equal-value split gives 7D/4 direct and 3D/4 conjugate copies to leading order.
 - [Adaptive converse](science/threshold/potential.md) includes arbitrary discarded registers. [Unequal construction](science/threshold/unbalanced.md) changes charge and harmonic level in the same block. [Fixed conjugate count](science/threshold/fixed.md) treats the exception near m of order sqrt(D), including a counterexample to extrapolation.
 - [Classical record](science/threshold/classical.md) allows full quantum processing through the queries followed by a classical outcome and any conditional state preparation. Here k=m+n. When D,k grow and Q/(D sqrt(k)) tends to a positive finite C, the optimal joint squared fidelity tends to exp(-1/C^2) for any split. This is a separate model from receiving copies of a state.
+
+- [Surviving quantum memory](science/threshold/memory.md) gives the sharp rate after the last query, with unrestricted classical data and no other shared system. For k=m+n, k/D diverging, m/k approaching a, and finite C=lim Q/sqrt(Dk)>2 sqrt(max(a,1-a)), set x=sqrt(C^2/4-a), y=sqrt(C^2/4-1+a). The rate is g((C/2-x)/(x+y))+g((C/2-y)/(x+y)) qubits per dimension, where g is thermal entropy in bits. Joint fidelity tends to zero below and one above at strict margins. At C=2.1 a 90/10 split costs more memory than either endpoint. The pure and balanced rates cross once at C about 2.094502.
+- [Adaptive converse](science/threshold/memory-converse.md) and [decoder range bound](science/threshold/memory-volume.md) allow arbitrary entangled outputs. At balance and C=sqrt(2) all O(D) surviving qubits give vanishing fidelity. The score at the memory boundary remains open.
 
 ## Finite instances
 
@@ -50,4 +53,4 @@
 
 Read matrices right to left and sign strings in application order. The minus sign denotes entrywise conjugation. The device offers forward and adjoint calls with optional coherent bypass. The target is a prescribed column. No postselection or independence of outputs is assumed.
 
-For a fixed word containing a minus, count its sign runs and add one if the last applied letter is conjugated. Up to dimension D, the comparison is on the kth root of the optimum mean joint squared fidelity. Exponentiating costs constants to the power k. Use the sharper column theorems only in their stated regimes. The root comparison alone gives no critical curve or uniform constant factor for the joint score at growing k. The all-direct and high-copy regimes have separate statements. No gate-level complexity, memory optimality, unknown-input channel implementation or publication priority follows.
+For a fixed word containing a minus, count its sign runs and add one if the last applied letter is conjugated. Up to dimension D, the comparison is on the kth root of the optimum mean joint squared fidelity. Exponentiating costs constants to the power k. Use the sharper column theorems only in their stated regimes. The root comparison alone gives no critical curve or uniform constant factor for the joint score at growing k. The all-direct and high-copy regimes have separate statements. No gate-level complexity, peak workspace optimum, unknown-input channel implementation or publication priority follows.
