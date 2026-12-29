@@ -78,6 +78,34 @@ This is an analytic variational characterization with finite-chain error bounds.
 
 The fixed-batch and critical conclusions also hold for the pair by the full-product decoding in [Part V](profile.md). Simply adding $`k`$ direct calls would lose the critical time scale for $`k`$ comparable to or larger than $`\sqrt D`$.
 
+## Theorem 4. Unequal direct and conjugate counts
+
+Let $`m`$ count direct copies of $`v`$ and $`n`$ count conjugates. Test the entire product. For $`n\to\infty`$ with arbitrary $`m`$, for $`n=0`$ with $`m\to\infty`$, or for bounded positive $`n`$ with $`m/\sqrt D\to\infty`$, define
+
+```math
+B_D(m,n)=
+\begin{cases}
+2\sqrt{Dn},& m\le n,\\
+\sqrt{(m-n)^2+4Dn},& n\le m\le n+2D,\\
+2\sqrt{D(m-D)},&m\ge n+2D .
+\end{cases}
+```
+
+The optimal score tends to zero for $`\limsup Q/B_D\lt 1`$ and to one for $`\liminf Q/B_D\gt 1`$. One can prepare $`\max(n,m-2D)`$ conjugates and discard any surplus. An arbitrary adaptive processor faces the same leading cost. For $`Q/D\to t\gt 1`$ finite the best total at fixed fidelity in $`(0,1)`$ is $`((t^2+1)/2+o(1))D`$. The [optimization](unequal.md) also treats unequal output values.
+
+**Boundary.** With fixed $`n\ge1`$ and $`\sqrt D\ll m\ll D`$, the additional calls above $`m`$ have order $`D/m`$. For $`m/\sqrt D\to s`$ finite the [fixed-count bounds](fixed.md) show why the growing-batch theorem cannot simply be extrapolated. The interior curve for $`0\lt s\lt \lim Q/\sqrt D\lt \infty`$ is open in general.
+
+## Theorem 5. Preparing outputs from a classical record
+
+Here $`k=m+n`$ counts **all** outputs. Keep the full query model, but require every dependence of the final preparation on $`U`$ to pass through a classical outcome. The decoder can prepare any entangled state conditional on that outcome. For $`D,k\to\infty`$ at arbitrary relative rates, uniformly in the split,
+
+```math
+Q/(D\sqrt{k})\to C\quad\Longrightarrow\quad
+F_{\mathrm{cl}}^\star\to \exp(-1/C^2)\quad(0\lt C\lt \infty).
+```
+
+The limits at zero and infinity are zero and one. The [proof](classical.md) bounds the concentration of every posterior and gives a matching measurement. At fixed joint fidelity $`\alpha\in(0,1)`$ the leading cost is $`D\sqrt{k}/\sqrt{\log(1/\alpha)}`$. Theorem 1 already yields the comparison with quantum processing, independently of Theorem 4.
+
 ## What this settles about the hierarchy
 
 In application order let $`a`$ be the number of maximal runs of like signs, plus one if the final applied letter is conjugated. Write $`G_a=(kD^{a-1})^{1/a}`$. For $`k\to\infty`$, $`k=o(D)`$ and any fixed $`c\gt 2`$, compare the mixed targets at $`Q\sim c\sqrt{Dk}`$.
@@ -100,6 +128,8 @@ There cannot be a single exact curve indexed just by $`a`$ and $`Q/G_a`$ on the 
 | What is the sparse decay rate? | [IV. Branching and weights](chain.md) bound all processors. [VI. Sparse transfer](sparse.md) constructs a matching tilted distribution and gives sufficient constants for longer words. |
 | What happens on the finer time scale? | [IV. The finite chain](chain.md) gives the allowed currents. [VII. Mass flow](flow.md) realizes them and proves convergence. [V. Limiting profile](profile.md) identifies the physical score and bounds its center and left tail. [IX. Corrected observable](window.md) extends the converse to $`k=o(D^{2/3})`$. |
 | Why does run count alone fail for sharp thresholds? | [VIII. Word length](words.md) compares the spectral cutoff of the processor with the energy of the target. |
+| How can two unequal batches share calls? | [Dense and sparse bounds](unequal.md), [converse at the dimension scale](potential.md) and [unequal construction](unbalanced.md) prove Theorem 4. [Finitely many conjugates](fixed.md) require a separate clock and construction. |
+| How much does a classical record cost? | [Posterior bounds and a matching measurement](classical.md) prove Theorem 5 using [Part II](harmonics.md) and [Part III](transport.md). |
 
 Equation numbers are local to each part. The leading threshold and the sparse exponent do not depend on the critical-window proof. The first time $`G`$ reaches one, a closed form for $`G(0)`$, the profile for dense batches and optimality of the mixed-order constant 3 remain open.
 

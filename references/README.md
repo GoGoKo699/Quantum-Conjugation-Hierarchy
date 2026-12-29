@@ -45,6 +45,20 @@ If the resulting fidelity is at least $`0.9`$, Bernoulli's inequality forces $`N
 
 For independent letters the [independent twirl](../science/gaussian-setup.md) permits fixing the other devices to the identity. For a repeated mixed word the random left multiplier also appears between letters. The $`D^{2/3}`$ scale for one output of $`\bar U Ux`$ requires the separate [repeated-device bound](../science/reuse.md).
 
+## Direct and conjugate outputs from samples
+
+If the only input is $`N`$ direct copies of an unknown Haar ray, the optimal joint score for $`m`$ direct and $`n`$ conjugate outputs is
+
+```math
+\frac{d_N}{d_{\max(m,N+n)}},\qquad d_j=\binom{D+j-1}{j}.
+```
+
+This follows from [Werner's global cloning theorem](https://arxiv.org/pdf/quant-ph/9804001v1) and [Brzić et al., Theorems 1–2 and Eq. (11)](https://arxiv.org/pdf/2603.23628v3). Take $`K=\max(n,m-N)`$. The latter isometry symmetrizes the inputs with one half of each of $`K`$ unnormalized Bell pairs and multiplies by $`\sqrt{d_N/d_{N+K}}`$. Testing all $`N+K`$ direct and $`K`$ conjugate sites absorbs the symmetric projector and contracts each pair to one. Discard any surplus. The direct cloning bound for $`m\gt N`$ or the transposition bound for $`n`$ conjugates gives the matching upper bound. With zero inputs the same construction is a fixed invariant state and the larger marginal has Haar mean at most $`1/d_{\max(m,n)}`$.
+
+For $`N=Q`$, $`m=Q+1`$, $`n=1`$, ordinary samples therefore give joint score $`(Q+1)/(Q+D)`$. At $`Q/D\to1/2`$ this tends to $`1/3`$. **An additive gain is possible below both crossovers.** A surplus proportional to $`D`$ in $`m-Q`$ or $`n`$ at $`Q\asymp D`$ makes the sample ratio exponentially small by its product formula.
+
+The [unequal-batch theorem](../science/threshold/unequal.md) concerns reversible device access. The branch $`m\le n`$ follows by taking a marginal of the balanced result. The direct-heavy middle branch requires an adaptive converse and a construction with unequal numbers of forward and inverse slots. The optimal mix and its two crossovers follow by optimizing this one tradeoff. A restriction to a supply of copies would rule out strategies the converse must address.
+
 ## Same draw, many outputs
 
 **Independent tests.** [Lee and Roland, Theorem 4.1](https://arxiv.org/pdf/1104.4468v3) prove a strong direct product theorem for state generation under Gram-matrix hypotheses with separate instances. The input here is shared. Even a processor that prepares the entire batch perfectly on one branch and fails on all sites on another branch can have joint overlap equal to its marginal overlap. The [joint Gaussian test](../science/gaussian.md) and [transfer to a single draw](../science/reuse.md) bound the entire batch.
@@ -60,6 +74,12 @@ For independent letters the [independent twirl](../science/gaussian-setup.md) pe
 **Construction ingredients.** [Werner’s cloner](https://arxiv.org/abs/quant-ph/9804001v1) and [Harrow’s Proposition 6](https://arxiv.org/pdf/1308.6595v1) supply the symmetric copying benchmark and tensor moment. See the [learning route](../learning/README.md) for how the symmetric sector enters this problem. The projected-generator simulation in the transport proof uses the principles of [Low and Chuang’s qubitization](https://arxiv.org/abs/1610.06546v3) and [Haah’s polynomial factorization](https://arxiv.org/pdf/1806.10236v4). The proof there gives the needed simulation directly.
 
 The [chain argument](../science/threshold/chain.md) uses the subgroup-adapted bases and Clebsch–Gordan transforms of [Bacon, Chuang and Harrow](https://arxiv.org/abs/quant-ph/0601001v1) and the mixed tensor rules of [Grinko, Burchardt and Ozols, §§2.3–2.4 and 4](https://arxiv.org/pdf/2310.02252v1). Here one must also bound the movement between levels during a query and locate the joint target in those levels.
+
+## What a classical intermediate record permits
+
+[Van Apeldoorn et al., Theorem 23](https://arxiv.org/pdf/2207.08800v1) give vector estimation with controlled preparation and inverse calls, at cost $`O((D/\epsilon)\log(D/\delta))`$ in Euclidean norm with failure probability $`\delta`$. At accuracy of order $`1/\sqrt{k}`$ this suggests the relevant dimension dependence. A global output test also requires considering decoders that do more than prepare copies of an estimate. [Yang and Chiribella, Sections 3–4](https://arxiv.org/pdf/1306.6427v2) compare such protocols for other ensembles with samples as inputs.
+
+[Bagan et al., Eqs. (77)–(78)](https://arxiv.org/pdf/quant-ph/0012006v2) connect the fidelity of transmitting a spin direction to extremal Jacobi roots. The [Jacobi recurrence and positive quadrature](https://dlmf.nist.gov/3.5#vi) are standard. The [classical-record curve](../science/threshold/classical.md) uses those tools to bound the concentration of every posterior from an adaptive device experiment, then controls arbitrary entangled preparations through the distance between two posterior draws. A covariant measurement on a coherently prepared range of harmonic levels attains the bound. Its statement is uniform in the split as both dimension and total count grow. It does not assert a general equivalence of cloning and estimation.
 
 ## Spin-chain control
 
@@ -82,6 +102,6 @@ Their longer chain in Eq. (10) alternates fixed couplings with controlled rotati
 
 ## Limits of the comparison
 
-The literature search through 29 December 2026 covered known-input transformations, gate iteration and replication, conjugate and inverse queries, multicopy teleportation, state generation, direct products, random-oracle simulation, powers of random matrices, return probabilities and spin-chain control. The inspected sources did not yield the sharp joint threshold for a prescribed conjugated column at arbitrary relative growth of dimension and batch size, the joint adaptive upper bound for repeated mixed words or the one-call qutrit order separation.
+The literature search through 29 December 2026 covered global cloning, reversible state estimation, spin-direction encoding, known-input transformations, gate iteration and replication, conjugate and inverse queries, multicopy teleportation, state generation, direct products, random-oracle simulation, powers of random matrices, return probabilities and spin-chain control. The inspected sources did not yield the sharp joint threshold for a prescribed conjugated column at arbitrary relative growth of dimension and batch size, the unrestricted unequal-batch threshold, the classical-record curve for arbitrary conditional preparations, the joint adaptive upper bound for repeated mixed words or the one-call qutrit order separation.
 
 Two comparisons rely on indexed abstracts or excerpts. [Yoshida and Murao](https://arxiv.org/abs/2607.29054) study conjugation given uses of an isometry channel. When the input dimension is one, each use supplies a state copy. Here the processor can also invoke the adjoint of a full preparation unitary. [Dubus, Ladeuze and Roland](https://arxiv.org/abs/2610.02133) exploit symmetry to optimize transducers in the Las Vegas query model. This project charges the maximum number of calls on any branch. A theorem stated in a different formulation could still apply. The auxiliary binomial identity and the qubit logarithmic estimate received a narrower comparison than the mixed-word bound. No claim of first publication is made.

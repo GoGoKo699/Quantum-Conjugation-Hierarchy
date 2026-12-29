@@ -376,6 +376,6 @@ The **11 background milestones** assemble the detector, the repeated oracle and 
 
 **Prerequisites.** [M15](#m15-a-certified-qutrit-gap), [M25](#m25-the-joint-hierarchy-through-dimension), [M26](#m26-an-exponential-bound-near-the-crossover), [M27](#m27-transporting-the-residual-state), [M28](#m28-the-last-fresh-direction), [M29](#m29-rare-returns-and-qubit-geometry).
 
-**Conceptual connection.** A prescribed column, a channel on arbitrary inputs and a sample of output probabilities ask for different capabilities. For one conjugated column, distinguish a sharp leading cost from the [finer profile](../science/threshold/profile.md) near that cost. Test the limits of the run index by comparing one conjugated letter with seven at $`k=D`$.
+**Conceptual connection.** A prescribed column, a channel on arbitrary inputs and a sample of output probabilities ask for different capabilities. For one conjugated column, distinguish a sharp leading cost from the [finer profile](../science/threshold/profile.md) near that cost. Compare the [optimal split](bridge.md#which-mix-makes-the-best-use-of-the-calls) with [classical storage](../science/threshold/classical.md). Test the limits of the run index by comparing one conjugated letter with seven at $`k=D`$.
 
 **Canonical sources.** [Sharp joint threshold](../science/threshold/README.md), [length obstruction](../science/threshold/words.md), [general statements](../science/README.md), [scope of verification](../verification/README.md) and [literature comparison](../references/README.md).

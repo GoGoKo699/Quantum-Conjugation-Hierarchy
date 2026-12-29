@@ -156,6 +156,18 @@ Take a single conjugated column. At $`Q/\sqrt{Dk}\to1`$ the optimal joint score 
 
 The [harmonic algorithm](../science/threshold/harmonics.md) also explains why the original states can be kept. Before discarding anything the processor has overlap $`\sqrt w`$ with the entire direct and conjugate product, where $`w`$ is the retained weight. Testing both halves therefore gives probability $`w`$. Keeping fewer registers can only improve the score.
 
+### Which mix makes the best use of the calls?
+
+Give a direct and a conjugate copy equal value. With about $`2D`$ calls, try $`m`$ direct and $`n`$ conjugate copies in the middle branch of the [unequal-batch law](../science/threshold/unequal.md). Put $`z=(m-n)/D`$. At the leading boundary, $`z^2+4n/D=4`$, so
+
+```math
+\frac{m+n}{D}=z+2-\frac{z^2}{2}=\frac52-\frac{(z-1)^2}{2}.
+```
+
+Both endpoints $`z=0,2`$ give two outputs per dimension. At $`z=1`$ we gain half an output per dimension. The best mix is three conjugates for seven direct copies. The [circuit](../science/threshold/unbalanced.md) uses more forward calls than adjoints within each block, so the direct excess grows while the same block moves amplitude toward the conjugated target.
+
+If the device is available today and the output is needed tomorrow, it matters what can be stored overnight. For $`k`$ outputs, keeping only an estimate of the ray gives [limiting score](../science/threshold/classical.md) $`1/e`$ at $`Q\sim D\sqrt{k}`$ when $`D,k`$ grow. The surprising part of the converse is that any classical record has the same ceiling, even if the decoder prepares all outputs jointly.
+
 ### Why the converse needs more than cloning
 
 A general processor can interleave all calls and correlate failures. To rule out an improvement one needs three steps beyond the symmetric-space identities.
